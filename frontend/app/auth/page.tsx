@@ -2,7 +2,7 @@ import Header from "@/components/Header/header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-export default function page() {
+export default function AuthPage() {
   return (
     <>
       <Header />

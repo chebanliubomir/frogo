@@ -1,6 +1,6 @@
 import Header from "@/components/Header/header";
 
-export default function page() {
+export default function AdminPage() {
   return (
     <>
       <Header />
