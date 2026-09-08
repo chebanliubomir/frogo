@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { AspectRatio } from "../ui/aspect-ratio"
 import { ArrowDown, Handbag } from "lucide-react"
+import { Button } from "../ui/button"
 
 interface IPost {
   postId: number
@@ -15,9 +16,9 @@ interface IPost {
 
 export default function Post({ postId, image, title, description, countDownloads, countPurchases }: IPost) {
   return (
-    <article key={postId} className="w-4/12 p-1.5">
+    <article key={postId} className="w-7/12 p-1.5">
       <div className="intro">
-        <AspectRatio ratio={10 / 8}>
+        <AspectRatio ratio={12 / 7}>
           <Image src={image} alt="Logo" className="w-full h-full rounded-md object-cover bg-amber-950" />
         </AspectRatio>
       </div>
@@ -35,6 +36,11 @@ export default function Post({ postId, image, title, description, countDownloads
         <div className="flex items-center">
           <Handbag size={18} />
           <span>{countPurchases}</span>
+        </div>
+      </div>
+      <div className="flex justify-around">
+        <div className="w-full mt-3">
+          <Button>Кошик</Button>
         </div>
       </div>
     </article>
