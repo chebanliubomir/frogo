@@ -61,12 +61,20 @@ export default function Post({
           </div>
         </div>
 
-        <Button
-          onClick={() => onAddToCart?.(postId)}
-          className="w-full font-medium transition-colors"
-        >
-          Кошик
-        </Button>
+        <div className="flex gap-3 w-full">
+          <Button
+            onClick={() => onAddToCart?.(postId)}
+            className="flex-1 font-medium transition-colors"
+          >
+            Редагувати
+          </Button>
+          <Button
+            onClick={() => onAddToCart?.(postId)}
+            className="flex-1 font-medium transition-colors"
+          >
+            Кошик
+          </Button>
+        </div>
       </div>
 
     </article>
