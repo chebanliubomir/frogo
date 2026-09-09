@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { AspectRatio } from "../ui/aspect-ratio";
 import { Bodoni_Moda, Raleway } from "next/font/google";
+import Link from "next/link";
 
 
 const bodoniModa = Bodoni_Moda({
@@ -16,14 +17,16 @@ const raleway = Raleway({
 
 export default function Logo() {
   return (
-    <div className="flex">
-      <AspectRatio ratio={1 / 1}>
-        <Image src="" alt="Logo" className="w-full h-full rounded-md object-cover bg-amber-950" />
-      </AspectRatio>
-      <div className="ml-2">
-        <h1 className={`${bodoniModa.className} text-base`}>Frogo</h1>
-        <p className={`${raleway.className} text-xs`}>все для логопедії</p>
+    <Link href="/home">
+      <div className="flex">
+        <AspectRatio ratio={1 / 1}>
+          <Image src="" alt="Logo" className="w-full h-full rounded-md object-cover bg-amber-950" />
+        </AspectRatio>
+        <div className="ml-2">
+          <h1 className={`${bodoniModa.className} text-base`}>Frogo</h1>
+          <p className={`${raleway.className} text-xs`}>все для логопедії</p>
+        </div>
       </div>
-    </div>
+    </Link>
   )
 }
