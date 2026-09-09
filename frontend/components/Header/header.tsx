@@ -47,7 +47,6 @@ export default function Header() {
             {pathname === '/auth' ? <Link href="/home">Головна</Link> : (<>
               <Link href="/auth">Вхід/Реестрація</Link>
               <LogIn size={48} strokeWidth={3} />
-
             </>)}
           </Button>
         )
