@@ -4,7 +4,7 @@ export default function BasketPage() {
   return (
     <>
     <Header/>
-    <div>Basket</div>
+    <div className="text-bold">Basket</div>
     </>
   )
 }
