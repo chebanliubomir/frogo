@@ -20,7 +20,7 @@ export default function Logo() {
     <Link href="/home">
       <div className="flex">
         <AspectRatio ratio={1 / 1}>
-          <Image src="" alt="Logo" className="w-full h-full rounded-md object-cover bg-amber-950" />
+          <Image src="https://dummyimage.com/40x40/461901/ffffff.jpg" alt="Logo" className="w-10 h-10 rounded-md object-cover bg-amber-950" />
         </AspectRatio>
         <div className="ml-2">
           <h1 className={`${bodoniModa.className} text-base`}>Frogo</h1>
