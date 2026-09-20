@@ -10,8 +10,6 @@ export default function AuthPage() {
   const [login, setLogin] = useState(true)
   return (
     <>
-      <Header />
-
       {login ?
         <Login login={login} setLogin={setLogin} /> :
         <Registration login={login} setLogin={setLogin} />
