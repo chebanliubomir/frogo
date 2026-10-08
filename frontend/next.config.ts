@@ -10,6 +10,11 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  images: {
+    remotePatterns: [
+      new URL('https://dummyimage.com/**'),
+    ],
+  },
 };
 
 export default nextConfig;
