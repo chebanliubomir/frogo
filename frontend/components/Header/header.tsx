@@ -12,7 +12,7 @@ export default function Header() {
 
   const pathname = usePathname()
 
-  const auth = false
+  const auth = true
 
   return (
     <header className="mx-10 max-w-full h-16 flex items-center justify-between">
@@ -31,7 +31,7 @@ export default function Header() {
                       <User size={48} strokeWidth={2} />
                     </AvatarFallback>
                   </Avatar>
-                  <Link href="/basket">Кошик</Link>
+                  <Link href="/basket">Коричтувач</Link>
                 </Button>
               </li>
               <li className="flex-1">
