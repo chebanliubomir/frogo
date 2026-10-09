@@ -1,13 +1,13 @@
 "use client"
 
-import Header from "@/components/Header/header";
 import { useState } from "react";
 import Login from "./components/login";
 import Registration from "./components/registration";
 
 export default function AuthPage() {
 
-  const [login, setLogin] = useState(true)
+  const [login, setLogin] = useState<boolean>(true)
+  
   return (
     <>
       {login ?
