@@ -25,7 +25,7 @@ export default function Post({
   onAddToCart,
 }: IPost) {
   return (
-    <Link href={`/post/${postId}`}>
+    <Link className="w-full" href={`/post/${postId}`} prefetch={false}>
       <article className="flex flex-col justify-between w-full max-w-sm overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-950">
 
         <div className="relative w-full mb-4 overflow-hidden rounded-lg">
