@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { AspectRatio } from "../ui/aspect-ratio";
-import { ArrowDown, Handbag, Link } from "lucide-react";
+import { ArrowDown, Handbag } from "lucide-react";
 import { Button } from "../ui/button";
 import IPost from "@/interfaces/post-interface";
+import Link from "next/link";
 
 export default function Post({
   postId,
