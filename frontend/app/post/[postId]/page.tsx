@@ -1,17 +1,11 @@
-import React from 'react'
+'use client'
 
-interface IPost {
-  postId: number;
-  image: string;
-  title: string;
-  description: string;
-  countDownloads: number;
-  countPurchases: number;
-  onAddToCart?: (id: number) => void;
-}
+import IPost from '@/interfaces/post-interface'
 
 export default function PostItem({postId, image, title, description, countDownloads, countPurchases, onAddToCart}: IPost) {
   return (
-    <div>PostItem</div>
+    <div>
+      postId: {postId}, image: {image}, title: {title}, description: {description}, countDownloads: {countDownloads}, countPurchases: {countPurchases}
+    </div>
   )
 }
