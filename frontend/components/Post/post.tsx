@@ -2,18 +2,10 @@
 
 import Image from "next/image";
 import { AspectRatio } from "../ui/aspect-ratio";
-import { ArrowDown, Handbag, Link } from "lucide-react";
+import { ArrowDown, Handbag } from "lucide-react";
 import { Button } from "../ui/button";
-
-interface IPost {
-  postId: number;
-  image: string;
-  title: string;
-  description: string;
-  countDownloads: number;
-  countPurchases: number;
-  onAddToCart?: (id: number) => void;
-}
+import IPost from "@/interfaces/post-interface";
+import Link from "next/link";
 
 export default function Post({
   postId,
@@ -25,7 +17,7 @@ export default function Post({
   onAddToCart,
 }: IPost) {
   return (
-    <Link className="w-full" href={`/post/${postId}`} prefetch={false}>
+    <Link className="w-full" href={`/post/${postId}`}>
       <article className="flex flex-col justify-between w-full max-w-sm overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-950">
 
         <div className="relative w-full mb-4 overflow-hidden rounded-lg">
