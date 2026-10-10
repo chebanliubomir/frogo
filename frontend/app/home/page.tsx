@@ -12,6 +12,30 @@ export default function HomePage() {
           countDownloads={0}
           countPurchases={0}
         />
+        <Post
+          postId={2}
+          image="https://dummyimage.com/1920x1080/461901/ffffff.jpg"
+          title="test post title"
+          description="test post description"
+          countDownloads={0}
+          countPurchases={0}
+        />
+        <Post
+          postId={3}
+          image="https://dummyimage.com/1920x1080/461901/ffffff.jpg"
+          title="test post title"
+          description="test post description"
+          countDownloads={0}
+          countPurchases={0}
+        />
+        <Post
+          postId={4}
+          image="https://dummyimage.com/1920x1080/461901/ffffff.jpg"
+          title="test post title"
+          description="test post description"
+          countDownloads={0}
+          countPurchases={0}
+        />
       </div>
     </>
   )
