@@ -24,14 +24,14 @@ export default function Post({
 
   return (
     /* pt-7 освобождает место для выступающих глазок */
-    <Link className="w-full block group pt-7 relative" href={`/post/${postId}`}>
+    <Link className="w-full block group pt-7 relative mx-auto max-w-sm sm:max-w-none" href={`/post/${postId}`}>
       
       {/* Плавная синусоидальная анимация покачивания всего тела жабки */}
       <style>{`
         @keyframes smooth-frog-wobble {
           0%, 100% { transform: translateY(0px) rotate(0deg); }
-          25% { transform: translateY(-4px) rotate(0.5deg); }
-          75% { transform: translateY(-4px) rotate(-0.5deg); }
+          25% { transform: translateY(-4px) rotate(0.4deg); }
+          75% { transform: translateY(-4px) rotate(-0.4deg); }
         }
         .group:hover .animate-smooth-frog {
           animation: smooth-frog-wobble 2.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
@@ -78,14 +78,14 @@ export default function Post({
         </div>
 
         {/* --- ТЕЛО ЖАБКИ / КАРТОЧКА --- */}
-        {/* Толстый контур border-[#3B592D] и эффект 2D-тени за счёт жесткого смещения shadow */}
-        <article className="flex flex-col justify-between w-full max-w-sm overflow-hidden rounded-2xl border-[3px] border-[#3B592D] bg-white p-4 shadow-[0_5px_0_#3B592D] transition-all duration-500 ease-out group-hover:shadow-[0_8px_0_#3B592D] group-hover:bg-[#F2FBEB] select-none relative z-10">
+        {/* Адаптивный внутренний отступ p-3 (мобильные) -> sm:p-4 (планшеты/ПК) */}
+        <article className="flex flex-col justify-between w-full md:max-w-sm overflow-hidden rounded-2xl border-[3px] border-[#3B592D] bg-white p-3 sm:p-4 shadow-[0_5px_0_#3B592D] transition-all duration-500 ease-out group-hover:shadow-[0_8px_0_#3B592D] group-hover:bg-[#F2FBEB] select-none relative z-10">
           
           {/* Внутренний глянцевый блик по верху карточки (стиль стикера) */}
           <div className="absolute top-1 left-4 right-4 h-1 bg-white/60 rounded-full z-20 pointer-events-none" />
 
           {/* Контейнер изображения с чёткой внутренней обводкой */}
-          <div className="relative w-full mb-4 overflow-hidden rounded-xl bg-[#FF5A00]/5 border-2 border-[#3B592D]/30 shadow-inner">
+          <div className="relative w-full mb-3 sm:mb-4 overflow-hidden rounded-xl bg-[#FF5A00]/5 border-2 border-[#3B592D]/30 shadow-inner">
             <AspectRatio ratio={12 / 7}>
               <Image
                 src={image}
@@ -99,54 +99,56 @@ export default function Post({
           </div>
 
           {/* Текстовый блок + Румяные щёчки */}
-          <div className="flex-1 flex flex-col mb-4 relative">
+          <div className="flex-1 flex flex-col mb-3 sm:mb-4 relative">
             {/* Левая щека */}
             <div className="absolute -left-1 top-1 w-3.5 h-2.5 rounded-full bg-[#FFB6C1] opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100" />
             {/* Правая щека */}
             <div className="absolute -right-1 top-1 w-3.5 h-2.5 rounded-full bg-[#FFB6C1] opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100" />
 
-            <h3 className="text-lg font-extrabold tracking-tight text-[#2D2D2D] line-clamp-1 mb-1.5 transition-colors duration-500 group-hover:text-[#FF5A00] px-1">
+            {/* Адаптивный шрифт заголовка: text-base -> sm:text-lg */}
+            <h3 className="text-base sm:text-lg font-extrabold tracking-tight text-[#2D2D2D] line-clamp-1 mb-1 transition-colors duration-500 group-hover:text-[#FF5A00] px-1">
               {title}
             </h3>
             <div className="px-1">
-              <p className="text-sm font-medium text-[#555555] line-clamp-2 leading-relaxed">
+              {/* Адаптивный шрифт описания: text-xs -> sm:text-sm */}
+              <p className="text-xs sm:text-sm font-medium text-[#555555] line-clamp-2 leading-relaxed">
                 {description}
               </p>
             </div>
           </div>
 
           {/* Статистика и кнопки */}
-          <div className="space-y-3.5">
-            {/* Контрастная мультяшная плашка статистики */}
-            <div className="flex items-center justify-between text-xs font-bold text-[#3B592D] px-1 bg-[#80B456]/15 py-1.5 rounded-lg border-2 border-[#3B592D]/20">
-              <div className="flex items-center gap-1.5 ml-2" title="завантаження">
-                <ArrowDown size={14} strokeWidth={2.5} className="text-[#FF5A00]" />
-                <span>{countDownloads.toLocaleString()} завантажень</span>
+          <div className="space-y-3 sm:space-y-3.5">
+            {/* Контрастная мультяшная плашка статистики (текст сжимается до xs/2xs на мобильных) */}
+            <div className="flex items-center justify-between text-[10px] sm:text-xs font-bold text-[#3B592D] px-1 bg-[#80B456]/15 py-1.5 rounded-lg border-2 border-[#3B592D]/20">
+              <div className="flex items-center gap-1 sm:gap-1.5 ml-1 sm:ml-2" title="завантаження">
+                <ArrowDown size={14} strokeWidth={2.5} className="text-[#FF5A00] shrink-0" />
+                <span className="line-clamp-1">{countDownloads.toLocaleString()} завантажень</span>
               </div>
-              <div className="flex items-center gap-1.5 mr-2" title="купівлі">
-                <Handbag size={14} strokeWidth={2.5} className="text-[#FF5A00]" />
-                <span>{countPurchases.toLocaleString()} придбано</span>
+              <div className="flex items-center gap-1 sm:gap-1.5 mr-1 sm:mr-2" title="купівлі">
+                <Handbag size={14} strokeWidth={2.5} className="text-[#FF5A00] shrink-0" />
+                <span className="line-clamp-1">{countPurchases.toLocaleString()} придбано</span>
               </div>
             </div>
 
-            {/* Фирменные кнопки Frogo с чётким шрифтом */}
-            <div className="flex gap-2.5 w-full">
+            {/* Фирменные кнопки Frogo, идеально встающие в ряд даже на маленьких экранах */}
+            <div className="flex gap-2 w-full">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={(e) => handleAction(e, () => console.log('Редагувати', postId))}
-                className="flex-1 font-bold text-xs border-2 border-[#FF5A00] text-[#FF5A00] hover:bg-[#FF5A00]/5 hover:text-[#FF5A00] rounded-xl transition-all duration-300 active:scale-[0.95] h-9 bg-white shadow-[0_2px_0_#FF5A00]"
+                className="flex-1 font-bold text-[11px] sm:text-xs border-2 border-[#FF5A00] text-[#FF5A00] hover:bg-[#FF5A00]/5 hover:text-[#FF5A00] rounded-xl transition-all duration-300 active:scale-[0.95] h-8 sm:h-9 bg-white shadow-[0_2px_0_#FF5A00] px-2"
               >
-                <Pencil className="mr-1.5 h-3.5 w-3.5" strokeWidth={2.5} />
+                <Pencil className="mr-1 h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" strokeWidth={2.5} />
                 Редагувати
               </Button>
               
               <Button
                 size="sm"
                 onClick={(e) => handleAction(e, () => onAddToCart?.(postId))}
-                className="flex-1 font-bold text-xs bg-[#FF5A00] hover:bg-[#e04f00] text-white rounded-xl transition-all active:scale-[0.95] h-9 border-2 border-[#3B592D]/10 shadow-[0_2px_0_#b33f00]"
+                className="flex-1 font-bold text-[11px] sm:text-xs bg-[#FF5A00] hover:bg-[#e04f00] text-white rounded-xl transition-all active:scale-[0.95] h-8 sm:h-9 border-2 border-[#3B592D]/10 shadow-[0_2px_0_#b33f00] px-2"
               >
-                <Handbag className="mr-1.5 h-3.5 w-3.5" strokeWidth={2.5} />
+                <Handbag className="mr-1 h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" strokeWidth={2.5} />
                 Кошик
               </Button>
             </div>
