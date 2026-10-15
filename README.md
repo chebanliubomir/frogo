@@ -2,7 +2,7 @@
 
 ## Tech Stack
 
-**Client:** NextJS, TypeScript, Redux
+*
 
 **Server:** NestJS, TypeScript, PrismaORM, PostgreSQL
 
