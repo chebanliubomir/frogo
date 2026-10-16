@@ -14,7 +14,7 @@ async function bootstrap() {
   app.enableCors({
     credential: true,
     origin: 'http://localhost:5000/api',
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
+    // methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
   })
 
   app.setGlobalPrefix('api')
