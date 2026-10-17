@@ -1,6 +1,0 @@
-.git
-.yarn
-dist
-node_modules
-*Dockerfile*
-
