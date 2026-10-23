@@ -4,7 +4,7 @@ enum Roles {
   USER
 }
 
-model User {
+model Users {
   id            Int                        @id @default(autoincrement())
   avatar        String
   email         String                     @unique
@@ -16,4 +16,20 @@ model User {
   activatedLink String?                    @unique
   createdAt     TimestamptzString          @default(now())
   updatedAt     temporal.updatedAtString()
+  posts         Posts[]
+}
+
+model Posts {
+  id          Int                        @id @default(autoincrement())
+  title       String
+  description String
+  price       Float                      @default(0)
+  purchases   Int                        @default(0)
+  hide        Boolean                    @default(false)
+  views       Int                        @default(0)
+  edited      Boolean                    @default(false)
+  userId      Int
+  user        Users                      @relation(fields: [userId], references: [id])
+  createdAt   TimestamptzString          @default(now())
+  updatedAt   temporal.updatedAtString()
 }
