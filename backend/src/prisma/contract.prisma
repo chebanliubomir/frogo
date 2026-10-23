@@ -16,20 +16,74 @@ model Users {
   activatedLink String?                    @unique
   createdAt     TimestamptzString          @default(now())
   updatedAt     temporal.updatedAtString()
-  posts         Posts[]
+  token         Tokens?
+  baskets       Baskets[]
+  comments      Comments[]
+}
+
+model Tokens {
+  id        Int                        @id @default(autoincrement())
+  refresh   String                     @unique
+  userId    Int                        @unique
+  user      Users                      @relation(fields: [userId], references: [id])
+  createdAt TimestamptzString          @default(now())
+  updatedAt temporal.updatedAtString()
+}
+
+model Baskets {
+  id        Int                        @id @default(autoincrement())
+  postId    Int
+  userId    Int
+  user      Users                      @relation(fields: [userId], references: [id])
+  createdAt TimestamptzString          @default(now())
+  updatedAt temporal.updatedAtString()
+
+  @@unique([userId, postId])
 }
 
 model Posts {
-  id          Int                        @id @default(autoincrement())
-  title       String
-  description String
-  price       Float                      @default(0)
-  purchases   Int                        @default(0)
-  hide        Boolean                    @default(false)
-  views       Int                        @default(0)
-  edited      Boolean                    @default(false)
-  userId      Int
-  user        Users                      @relation(fields: [userId], references: [id])
-  createdAt   TimestamptzString          @default(now())
-  updatedAt   temporal.updatedAtString()
+  id           Int                        @id @default(autoincrement())
+  title        String
+  description  String
+  price        Float                      @default(0)
+  purchases    Int                        @default(0)
+  downloads    Int                        @default(0)
+  views        Int                        @default(0)
+  hidden       Boolean                    @default(false)
+  edited       Boolean                    @default(false)
+  createdAt    TimestamptzString          @default(now())
+  updatedAt    temporal.updatedAtString()
+  postImages   PostImages[]
+  presentation Presentations?
+  comments     Comments[]
+}
+
+model PostImages {
+  id        Int                        @id @default(autoincrement())
+  image     String                     @unique
+  postId    Int
+  post      Posts                      @relation(fields: [postId], references: [id])
+  createdAt TimestamptzString          @default(now())
+  updatedAt temporal.updatedAtString()
+}
+
+model Presentations {
+  id           Int                        @id @default(autoincrement())
+  presentation String                     @unique
+  weight       Int                        @default(0)
+  postId       Int                        @unique
+  post         Posts                      @relation(fields: [postId], references: [id])
+  createdAt    TimestamptzString          @default(now())
+  updatedAt    temporal.updatedAtString()
+}
+
+model Comments {
+  id        Int                        @id @default(autoincrement())
+  comment   String
+  userId    Int
+  user      Users                      @relation(fields: [userId], references: [id])
+  postId    Int
+  post      Posts                      @relation(fields: [postId], references: [id])
+  createdAt TimestamptzString          @default(now())
+  updatedAt temporal.updatedAtString()
 }
