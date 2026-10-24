@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Roles {
+  ADMIN
+  USER
+}
+
+model Users {
+  id            Int        @id @default(autoincrement())
+  avatar        String
+  email         String     @unique
+  name          String     @db.VarChar(150)
+  surname       String     @db.VarChar(150)
+  password      String
+  role          Roles      @default(USER)
+  isActivated   Boolean    @default(false)
+  activatedLink String?    @unique
+  created_at    DateTime   @default(now())
+  updated_at    DateTime   @updatedAt
+  token         Tokens?
+  basket        Baskets?
+  comments      Comments[]
+}
+
+model Tokens {
+  id         Int      @id @default(autoincrement())
+  refresh    String   @unique
+  userId     Int      @unique
+  user       Users    @relation(fields: [userId], references: [id])
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model Baskets {
+  id          Int           @id @default(autoincrement())
+  userId      Int           @unique
+  user        Users         @relation(fields: [userId], references: [id])
+  basketPosts BasketPosts[]
+}
+
+model BasketPosts {
+  id         Int      @id @default(autoincrement())
+  basketId   Int
+  basket     Baskets  @relation(fields: [basketId], references: [id])
+  postId     Int
+  post       Posts    @relation(fields: [postId], references: [id])
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model Posts {
+  id           Int            @id @default(autoincrement())
+  title        String         @db.VarChar(250)
+  description  String         @db.VarChar(1000)
+  price        Float          @default(0)
+  purchases    Int            @default(0)
+  downloads    Int            @default(0)
+  views        Int            @default(0)
+  hidden       Boolean        @default(false)
+  edited       Boolean        @default(false)
+  created_at   DateTime       @default(now())
+  updated_at   DateTime       @updatedAt
+  postImages   PostImages[]
+  presentation Presentations?
+  comments     Comments[]
+  basketPosts  BasketPosts[]
+}
+
+model PostImages {
+  id         Int      @id @default(autoincrement())
+  image      String   @unique
+  postId     Int
+  post       Posts    @relation(fields: [postId], references: [id])
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model Presentations {
+  id           Int      @id @default(autoincrement())
+  presentation String   @unique
+  weight       Int      @default(0)
+  postId       Int      @unique
+  post         Posts    @relation(fields: [postId], references: [id])
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+}
+
+model Comments {
+  id         Int      @id @default(autoincrement())
+  comment    String   @db.VarChar(500)
+  userId     Int
+  user       Users    @relation(fields: [userId], references: [id])
+  postId     Int
+  post       Posts    @relation(fields: [postId], references: [id])
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
