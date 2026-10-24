@@ -56,3 +56,5 @@ pids
 *.pid.lock
 node_modules/
 dist/
+
+/generated/prisma
