@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'17041b229e648385567f4e85f6401ad579584978477c1a05fdbd6dc069d2e268'>;
+  StorageHashBase<'124f5de76bb2fa76eb2e43cc555e265f5ff479fe113bb914a9882d714a10e299'>;
 export type ExecutionHash =
-  ExecutionHashBase<'68af2eb4660a035c91856da0477ead8154fceae111a2f153b19e884441e614eb'>;
+  ExecutionHashBase<'022a1a81a91420b8e0ab6f5aeb6347f624da67cad810bbe5ac4cbf4cb00d214e'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -234,11 +234,15 @@ type DefaultLiteralValue<CodecId extends string, Encoded> = CodecId extends keyo
 
 export type FieldOutputTypes = {
   readonly public: {
-    readonly Baskets: {
+    readonly BasketPosts: {
+      readonly basketId: CodecTypes['pg/int4@1']['output'];
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
       readonly id: CodecTypes['pg/int4@1']['output'];
       readonly postId: CodecTypes['pg/int4@1']['output'];
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    };
+    readonly Baskets: {
+      readonly id: CodecTypes['pg/int4@1']['output'];
       readonly userId: CodecTypes['pg/int4@1']['output'];
     };
     readonly Comments: {
@@ -301,11 +305,15 @@ export type FieldOutputTypes = {
 };
 export type FieldInputTypes = {
   readonly public: {
-    readonly Baskets: {
+    readonly BasketPosts: {
+      readonly basketId: CodecTypes['pg/int4@1']['input'];
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
       readonly id: CodecTypes['pg/int4@1']['input'];
       readonly postId: CodecTypes['pg/int4@1']['input'];
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+    };
+    readonly Baskets: {
+      readonly id: CodecTypes['pg/int4@1']['input'];
       readonly userId: CodecTypes['pg/int4@1']['input'];
     };
     readonly Comments: {
@@ -368,11 +376,15 @@ export type FieldInputTypes = {
 };
 export type StorageColumnTypes = {
   readonly public: {
-    readonly Baskets: {
+    readonly BasketPosts: {
+      readonly basketId: CodecTypes['pg/int4@1']['output'];
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
       readonly id: CodecTypes['pg/int4@1']['output'];
       readonly postId: CodecTypes['pg/int4@1']['output'];
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    };
+    readonly Baskets: {
+      readonly id: CodecTypes['pg/int4@1']['output'];
       readonly userId: CodecTypes['pg/int4@1']['output'];
     };
     readonly Comments: {
@@ -435,11 +447,15 @@ export type StorageColumnTypes = {
 };
 export type StorageColumnInputTypes = {
   readonly public: {
-    readonly Baskets: {
+    readonly BasketPosts: {
+      readonly basketId: CodecTypes['pg/int4@1']['input'];
       readonly createdAt: CodecTypes['pg/timestamptz-string@1']['input'];
       readonly id: CodecTypes['pg/int4@1']['input'];
       readonly postId: CodecTypes['pg/int4@1']['input'];
       readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+    };
+    readonly Baskets: {
+      readonly id: CodecTypes['pg/int4@1']['input'];
       readonly userId: CodecTypes['pg/int4@1']['input'];
     };
     readonly Comments: {
@@ -502,14 +518,22 @@ export type StorageColumnInputTypes = {
 };
 
 export namespace Models {
-  export type public_Baskets = {
+  export type public_BasketPosts = {
+    basketId: CodecTypes['pg/int4@1']['output'];
     createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
     id: CodecTypes['pg/int4@1']['output'];
     postId: CodecTypes['pg/int4@1']['output'];
     updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    basket: public_Baskets;
+    post: public_Posts;
+    readonly [RelationKeys]?: 'basket' | 'post';
+  };
+  export type public_Baskets = {
+    id: CodecTypes['pg/int4@1']['output'];
     userId: CodecTypes['pg/int4@1']['output'];
+    basketPosts: public_BasketPosts[];
     user: public_Users;
-    readonly [RelationKeys]?: 'user';
+    readonly [RelationKeys]?: 'basketPosts' | 'user';
   };
   export type public_Comments = {
     comment: CodecTypes['pg/text@1']['output'];
@@ -543,10 +567,11 @@ export namespace Models {
     title: CodecTypes['pg/text@1']['output'];
     updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
     views: CodecTypes['pg/int4@1']['output'];
+    basketPosts: public_BasketPosts[];
     comments: public_Comments[];
     postImages: public_PostImages[];
     presentation: public_Presentations | null;
-    readonly [RelationKeys]?: 'comments' | 'postImages' | 'presentation';
+    readonly [RelationKeys]?: 'basketPosts' | 'comments' | 'postImages' | 'presentation';
   };
   export type public_Presentations = {
     createdAt: CodecTypes['pg/timestamptz-string@1']['output'];
@@ -579,15 +604,15 @@ export namespace Models {
     role: 'ADMIN' | 'USER';
     surname: CodecTypes['pg/text@1']['output'];
     updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
-    baskets: public_Baskets[];
-    comments: public_Comments[];
+    basket: public_Baskets | null;
     token: public_Tokens | null;
-    readonly [RelationKeys]?: 'baskets' | 'comments' | 'token';
+    readonly [RelationKeys]?: 'basket' | 'token';
   };
 }
 
 export declare const models: {
   public: {
+    BasketPosts: Models.public_BasketPosts;
     Baskets: Models.public_Baskets;
     Comments: Models.public_Comments;
     PostImages: Models.public_PostImages;
@@ -616,8 +641,14 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
-            readonly Baskets: {
+            readonly BasketPosts: {
               columns: {
+                readonly basketId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly createdAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-string@1';
@@ -647,6 +678,62 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'BasketPosts_basketId_idx_786d8573';
+                  readonly prefix: 'BasketPosts_basketId_idx';
+                  readonly columns: readonly ['basketId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'BasketPosts_postId_idx_a7a72715';
+                  readonly prefix: 'BasketPosts_postId_idx';
+                  readonly columns: readonly ['postId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'BasketPosts';
+                    readonly columns: readonly ['basketId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Baskets';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'BasketPosts';
+                    readonly columns: readonly ['postId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Posts';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly Baskets: {
+              columns: {
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
                 readonly userId: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
@@ -655,15 +742,8 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['userId', 'postId'] }];
-              indexes: readonly [
-                {
-                  readonly name: 'Baskets_userId_idx_a489d58a';
-                  readonly prefix: 'Baskets_userId_idx';
-                  readonly columns: readonly ['userId'];
-                  readonly unique: false;
-                },
-              ];
+              uniques: readonly [{ readonly columns: readonly ['userId'] }];
+              indexes: readonly [];
               foreignKeys: readonly [
                 {
                   readonly source: {
@@ -1167,6 +1247,10 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
+    readonly BasketPosts: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'BasketPosts';
+    };
     readonly Baskets: { readonly namespace: 'public' & NamespaceId; readonly model: 'Baskets' };
     readonly Comments: { readonly namespace: 'public' & NamespaceId; readonly model: 'Comments' };
     readonly PostImages: {
@@ -1185,8 +1269,12 @@ type ContractBase = Omit<
     readonly namespaces: {
       readonly public: {
         readonly models: {
-          readonly Baskets: {
+          readonly BasketPosts: {
             readonly fields: {
+              readonly basketId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -1209,12 +1297,68 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-string@1';
                 };
               };
+            };
+            readonly relations: {
+              readonly basket: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Baskets';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['basketId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly post: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Posts';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['postId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'BasketPosts';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly basketId: { readonly column: 'basketId' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly postId: { readonly column: 'postId' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly Baskets: {
+            readonly fields: {
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
               readonly userId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
             };
             readonly relations: {
+              readonly basketPosts: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'BasketPosts';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['basketId'];
+                };
+              };
               readonly user: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1232,10 +1376,7 @@ type ContractBase = Omit<
               readonly table: 'Baskets';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly createdAt: { readonly column: 'createdAt' };
                 readonly id: { readonly column: 'id' };
-                readonly postId: { readonly column: 'postId' };
-                readonly updatedAt: { readonly column: 'updatedAt' };
                 readonly userId: { readonly column: 'userId' };
               };
             };
@@ -1421,6 +1562,17 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly basketPosts: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'BasketPosts';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['postId'];
+                };
+              };
               readonly comments: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1643,23 +1795,13 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
-              readonly baskets: {
+              readonly basket: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
                   readonly model: 'Baskets';
                 };
-                readonly cardinality: '1:N';
-                readonly on: {
-                  readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['userId'];
-                };
-              };
-              readonly comments: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Comments';
-                };
-                readonly cardinality: '1:N';
+                readonly cardinality: '1:1';
+                readonly nullable: true;
                 readonly on: {
                   readonly localFields: readonly ['id'];
                   readonly targetFields: readonly ['userId'];
@@ -1751,7 +1893,7 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Baskets';
+            readonly entry: 'BasketPosts';
             readonly field: 'updatedAt';
             readonly namespace: 'public';
           };

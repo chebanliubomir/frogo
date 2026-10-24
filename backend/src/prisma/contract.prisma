@@ -8,8 +8,8 @@ model Users {
   id            Int                        @id @default(autoincrement())
   avatar        String
   email         String                     @unique
-  name          String
-  surname       String
+  name          VarChar(150)
+  surname       VarChar(150)
   password      String
   role          Roles                      @default(USER)
   isActivated   Boolean                    @default(false)
@@ -48,8 +48,8 @@ model BasketPosts {
 
 model Posts {
   id           Int                        @id @default(autoincrement())
-  title        String
-  description  String
+  title        VarChar(250)
+  description  VarChar(1000)
   price        Float                      @default(0)
   purchases    Int                        @default(0)
   downloads    Int                        @default(0)
@@ -85,7 +85,7 @@ model Presentations {
 
 model Comments {
   id        Int                        @id @default(autoincrement())
-  comment   String
+  comment   VarChar(500)
   userId    Int
   user      Users                      @relation(fields: [userId], references: [id])
   postId    Int

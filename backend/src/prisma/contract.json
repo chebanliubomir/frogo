@@ -4,6 +4,10 @@
   "target": "postgres",
   "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
   "roots": {
+    "BasketPosts": {
+      "model": "BasketPosts",
+      "namespace": "public"
+    },
     "Baskets": {
       "model": "Baskets",
       "namespace": "public"
@@ -52,8 +56,15 @@
           }
         },
         "models": {
-          "Baskets": {
+          "BasketPosts": {
             "fields": {
+              "basketId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -81,6 +92,72 @@
                   "codecId": "pg/timestamptz-string@1",
                   "kind": "scalar"
                 }
+              }
+            },
+            "relations": {
+              "basket": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "basketId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Baskets",
+                  "namespace": "public"
+                }
+              },
+              "post": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "postId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Posts",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "basketId": {
+                  "column": "basketId"
+                },
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "postId": {
+                  "column": "postId"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "BasketPosts"
+            }
+          },
+          "Baskets": {
+            "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
               },
               "userId": {
                 "nullable": false,
@@ -91,6 +168,21 @@
               }
             },
             "relations": {
+              "basketPosts": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "basketId"
+                  ]
+                },
+                "to": {
+                  "model": "BasketPosts",
+                  "namespace": "public"
+                }
+              },
               "user": {
                 "cardinality": "N:1",
                 "nullable": false,
@@ -110,17 +202,8 @@
             },
             "storage": {
               "fields": {
-                "createdAt": {
-                  "column": "createdAt"
-                },
                 "id": {
                   "column": "id"
-                },
-                "postId": {
-                  "column": "postId"
-                },
-                "updatedAt": {
-                  "column": "updatedAt"
                 },
                 "userId": {
                   "column": "userId"
@@ -393,6 +476,21 @@
               }
             },
             "relations": {
+              "basketPosts": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "postId"
+                  ]
+                },
+                "to": {
+                  "model": "BasketPosts",
+                  "namespace": "public"
+                }
+              },
               "comments": {
                 "cardinality": "1:N",
                 "on": {
@@ -733,8 +831,9 @@
               }
             },
             "relations": {
-              "baskets": {
-                "cardinality": "1:N",
+              "basket": {
+                "cardinality": "1:1",
+                "nullable": true,
                 "on": {
                   "localFields": [
                     "id"
@@ -745,21 +844,6 @@
                 },
                 "to": {
                   "model": "Baskets",
-                  "namespace": "public"
-                }
-              },
-              "comments": {
-                "cardinality": "1:N",
-                "on": {
-                  "localFields": [
-                    "id"
-                  ],
-                  "targetFields": [
-                    "userId"
-                  ]
-                },
-                "to": {
-                  "model": "Comments",
                   "namespace": "public"
                 }
               },
@@ -829,8 +913,13 @@
       "public": {
         "entries": {
           "table": {
-            "Baskets": {
+            "BasketPosts": {
               "columns": {
+                "basketId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
                 "createdAt": {
                   "codecId": "pg/timestamptz-string@1",
                   "dataType": "pg/timestamptz",
@@ -858,6 +947,83 @@
                   "codecId": "pg/timestamptz-string@1",
                   "dataType": "pg/timestamptz",
                   "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "BasketPosts_basketId_idx_786d8573"
+                  },
+                  "source": {
+                    "columns": [
+                      "basketId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "BasketPosts"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Baskets"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "BasketPosts_postId_idx_a7a72715"
+                  },
+                  "source": {
+                    "columns": [
+                      "postId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "BasketPosts"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Posts"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "basketId"
+                  ],
+                  "name": "BasketPosts_basketId_idx_786d8573",
+                  "prefix": "BasketPosts_basketId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "postId"
+                  ],
+                  "name": "BasketPosts_postId_idx_a7a72715",
+                  "prefix": "BasketPosts_postId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
+            "Baskets": {
+              "columns": {
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
                 },
                 "userId": {
                   "codecId": "pg/int4@1",
@@ -868,7 +1034,9 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "name": "Baskets_userId_idx_a489d58a"
+                    "unique": [
+                      "userId"
+                    ]
                   },
                   "source": {
                     "columns": [
@@ -886,16 +1054,7 @@
                   }
                 }
               ],
-              "indexes": [
-                {
-                  "columns": [
-                    "userId"
-                  ],
-                  "name": "Baskets_userId_idx_a489d58a",
-                  "prefix": "Baskets_userId_idx",
-                  "unique": false
-                }
-              ],
+              "indexes": [],
               "primaryKey": {
                 "columns": [
                   "id"
@@ -904,8 +1063,7 @@
               "uniques": [
                 {
                   "columns": [
-                    "userId",
-                    "postId"
+                    "userId"
                   ]
                 }
               ]
@@ -1482,10 +1640,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "17041b229e648385567f4e85f6401ad579584978477c1a05fdbd6dc069d2e268"
+    "storageHash": "124f5de76bb2fa76eb2e43cc555e265f5ff479fe113bb914a9882d714a10e299"
   },
   "execution": {
-    "executionHash": "68af2eb4660a035c91856da0477ead8154fceae111a2f153b19e884441e614eb",
+    "executionHash": "022a1a81a91420b8e0ab6f5aeb6347f624da67cad810bbe5ac4cbf4cb00d214e",
     "mutations": {
       "defaults": [
         {
@@ -1498,7 +1656,7 @@
             "kind": "generator"
           },
           "ref": {
-            "entry": "Baskets",
+            "entry": "BasketPosts",
             "field": "updatedAt",
             "namespace": "public"
           }
