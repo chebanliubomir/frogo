@@ -17,8 +17,7 @@ model Users {
   createdAt     TimestamptzString          @default(now())
   updatedAt     temporal.updatedAtString()
   token         Tokens?
-  baskets       Baskets[]
-  comments      Comments[]
+  basket        Baskets?
 }
 
 model Tokens {
@@ -31,14 +30,20 @@ model Tokens {
 }
 
 model Baskets {
+  id          Int           @id @default(autoincrement())
+  userId      Int           @unique
+  user        Users         @relation(fields: [userId], references: [id])
+  basketPosts BasketPosts[]
+}
+
+model BasketPosts {
   id        Int                        @id @default(autoincrement())
+  basketId  Int
+  basket    Baskets                    @relation(fields: [basketId], references: [id])
   postId    Int
-  userId    Int
-  user      Users                      @relation(fields: [userId], references: [id])
+  post      Posts                      @relation(fields: [postId], references: [id])
   createdAt TimestamptzString          @default(now())
   updatedAt temporal.updatedAtString()
-
-  @@unique([userId, postId])
 }
 
 model Posts {
@@ -56,6 +61,7 @@ model Posts {
   postImages   PostImages[]
   presentation Presentations?
   comments     Comments[]
+  basketPosts  BasketPosts[]
 }
 
 model PostImages {
