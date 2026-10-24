@@ -218,8 +218,11 @@
               "comment": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 500
+                  }
                 }
               },
               "createdAt": {
@@ -407,8 +410,11 @@
               "description": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 1000
+                  }
                 }
               },
               "downloads": {
@@ -456,8 +462,11 @@
               "title": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 250
+                  }
                 }
               },
               "updatedAt": {
@@ -791,8 +800,11 @@
               "name": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 150
+                  }
                 }
               },
               "password": {
@@ -818,8 +830,11 @@
               "surname": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 150
+                  }
                 }
               },
               "updatedAt": {
@@ -1071,9 +1086,12 @@
             "Comments": {
               "columns": {
                 "comment": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 500
+                  }
                 },
                 "createdAt": {
                   "codecId": "pg/timestamptz-string@1",
@@ -1266,9 +1284,12 @@
                   "nullable": false
                 },
                 "description": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 1000
+                  }
                 },
                 "downloads": {
                   "codecId": "pg/int4@1",
@@ -1325,9 +1346,12 @@
                   "nullable": false
                 },
                 "title": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 250
+                  }
                 },
                 "updatedAt": {
                   "codecId": "pg/timestamptz-string@1",
@@ -1570,9 +1594,12 @@
                   "nullable": false
                 },
                 "name": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 150
+                  }
                 },
                 "password": {
                   "codecId": "pg/text@1",
@@ -1595,9 +1622,12 @@
                   }
                 },
                 "surname": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 150
+                  }
                 },
                 "updatedAt": {
                   "codecId": "pg/timestamptz-string@1",
@@ -1640,7 +1670,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "124f5de76bb2fa76eb2e43cc555e265f5ff479fe113bb914a9882d714a10e299"
+    "storageHash": "0cba5503d45a008d3f3137cfb8c0aa73e8e27c21311673a6e17c7ec43d72c4ca"
   },
   "execution": {
     "executionHash": "022a1a81a91420b8e0ab6f5aeb6347f624da67cad810bbe5ac4cbf4cb00d214e",
