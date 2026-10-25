@@ -7,6 +7,11 @@ import { configureSwagger } from './config/swagger.config';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  app.enableCors({
+    origin: '*',
+    methods: ['GET', 'PUT', 'PATCH', 'POST', 'DELETE'],
+  })
+
   configureSwagger(app, process.env.NODE_ENV as Environment);
 
   await app.listen(process.env.PORT ?? process.env.PORT ?? 3000);
