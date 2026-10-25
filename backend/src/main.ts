@@ -3,6 +3,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { Environment } from './enum/environment.enum';
 import { configureSwagger } from './config/swagger.config';
+import cookieParser from 'cookie-parser';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -12,6 +13,8 @@ async function bootstrap() {
     credentials: true,
     methods: ['GET', 'PUT', 'PATCH', 'POST', 'DELETE'],
   })
+
+  app.use(cookieParser());
 
   configureSwagger(app, process.env.NODE_ENV as Environment);
 
