@@ -9,6 +9,7 @@ async function bootstrap() {
 
   app.enableCors({
     origin: '*',
+    credentials: true,
     methods: ['GET', 'PUT', 'PATCH', 'POST', 'DELETE'],
   })
 
