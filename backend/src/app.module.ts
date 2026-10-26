@@ -5,11 +5,11 @@ import { ConfigModule } from "@nestjs/config";
 
 @Module({
   imports: [
+    PrismaModule,
     ConfigModule.forRoot({
       isGlobal: true,
     }),
     UserModule,
-    PrismaModule,
   ],
   providers: [],
 })
