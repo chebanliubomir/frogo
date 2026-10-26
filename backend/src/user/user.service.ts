@@ -28,4 +28,12 @@ export class UserService {
     }
     return user;
   }
+
+  public async getAllUsers() {
+    const users = this.prisma.users.findMany()
+    if (!users) {
+      return new BadRequestException({ message: "User not found.", code: 404 });
+    }
+    return users;
+  }
 }
