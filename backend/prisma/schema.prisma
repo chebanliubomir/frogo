@@ -1,6 +1,6 @@
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -8,100 +8,92 @@ datasource db {
 }
 
 model Users {
-  activatedLink String?    @unique
-  avatar        String
-  createdAt     DateTime   @default(now()) @db.Timestamptz(6)
-  email         String     @unique
   id            Int        @id @default(autoincrement())
-  isActivated   Boolean    @default(false)
+  avatar        String
   name          String     @db.VarChar(150)
+  surname       String     @db.VarChar(150)
+  email         String     @unique
   password      String
   role          String     @default("USER")
-  surname       String     @db.VarChar(150)
+  isActivated   Boolean    @default(false)
+  activatedLink String?    @unique
+  createdAt     DateTime   @default(now()) @db.Timestamptz(6)
   updatedAt     DateTime   @db.Timestamptz(6)
+  token         Tokens?
   basket        Baskets?
   comments      Comments[]
-  token         Tokens?
 }
 
 model Tokens {
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
   id        Int      @id @default(autoincrement())
   refresh   String   @unique
-  updatedAt DateTime @db.Timestamptz(6)
   userId    Int      @unique
   user      Users    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedAt DateTime @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
 }
 
 model Baskets {
   id          Int           @id @default(autoincrement())
   userId      Int           @unique
-  basketPosts BasketPosts[]
   user        Users         @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  basketPosts BasketPosts[]
 }
 
 model BasketPosts {
-  basketId  Int
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
   id        Int      @id @default(autoincrement())
   postId    Int
-  updatedAt DateTime @db.Timestamptz(6)
-  basket    Baskets  @relation(fields: [basketId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   post      Posts    @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-
-  @@index([basketId], map: "BasketPosts_basketId_idx_786d8573")
-  @@index([postId], map: "BasketPosts_postId_idx_a7a72715")
+  basketId  Int
+  basket    Baskets  @relation(fields: [basketId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedAt DateTime @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
 }
 
 model Posts {
-  createdAt    DateTime       @default(now()) @db.Timestamptz(6)
+  id           Int            @id @default(autoincrement())
+  title        String         @db.VarChar(250)
   description  String         @db.VarChar(1000)
+  views        Int            @default(0)
   downloads    Int            @default(0)
   edited       Boolean        @default(false)
   hidden       Boolean        @default(false)
-  id           Int            @id @default(autoincrement())
   price        Float          @default(0)
   purchases    Int            @default(0)
-  title        String         @db.VarChar(250)
   updatedAt    DateTime       @db.Timestamptz(6)
-  views        Int            @default(0)
-  basketPosts  BasketPosts[]
-  comments     Comments[]
+  createdAt    DateTime       @default(now()) @db.Timestamptz(6)
   postImages   PostImages[]
   presentation Presentations?
+  comments     Comments[]
+  basketPosts  BasketPosts[]
 }
 
 model PostImages {
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
   id        Int      @id @default(autoincrement())
   image     String   @unique
   postId    Int
-  updatedAt DateTime @db.Timestamptz(6)
   post      Posts    @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-
-  @@index([postId], map: "PostImages_postId_idx_a7a72715")
+  updatedAt DateTime @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
 }
 
 model Presentations {
-  createdAt    DateTime @default(now()) @db.Timestamptz(6)
   id           Int      @id @default(autoincrement())
-  postId       Int      @unique
   presentation String   @unique
-  updatedAt    DateTime @db.Timestamptz(6)
   weight       Int      @default(0)
+  postId       Int      @unique
   post         Posts    @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedAt    DateTime @db.Timestamptz(6)
+  createdAt    DateTime @default(now()) @db.Timestamptz(6)
 }
 
 model Comments {
-  comment   String   @db.VarChar(500)
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
   id        Int      @id @default(autoincrement())
-  postId    Int
-  updatedAt DateTime @db.Timestamptz(6)
+  comment   String   @db.VarChar(500)
   userId    Int
-  post      Posts    @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   user      Users    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-
-  @@index([postId], map: "Comments_postId_idx_a7a72715")
-  @@index([userId], map: "Comments_userId_idx_a489d58a")
+  postId    Int
+  post      Posts    @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedAt DateTime @db.Timestamptz(6)
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
 }
