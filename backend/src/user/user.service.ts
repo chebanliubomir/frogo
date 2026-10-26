@@ -10,9 +10,22 @@ export class UserService {
     if (!user) {
       return new BadRequestException({ message: "User not found.", code: 404 });
     }
-    return user
+    return user;
   }
 
-  
+  public async getUserByEmail(email: string) {
+    const user = await this.prisma.users.findUnique({ where: { email } });
+    if (!user) {
+      return new BadRequestException({ message: "User not found.", code: 404 });
+    }
+    return user;
+  }
 
+  public async getUserByActivatedLink(activatedLink: string) {
+    const user = await this.prisma.users.findUnique({ where: { activatedLink } });
+    if (!user) {
+      return new BadRequestException({ message: "User not found.", code: 404 });
+    }
+    return user;
+  }
 }
