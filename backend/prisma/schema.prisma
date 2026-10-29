@@ -7,30 +7,35 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Roles {
+  USER
+  ADMIN
+}
+
 model Users {
   id            Int        @id @default(autoincrement())
-  avatar        String
+  avatar        String?
   name          String     @db.VarChar(150)
   surname       String     @db.VarChar(150)
   email         String     @unique
   password      String
-  role          String     @default("USER")
+  role          Roles      @default(USER)
   isActivated   Boolean    @default(false)
   activatedLink String?    @unique
-  createdAt     DateTime   @default(now()) @db.Timestamptz(6)
-  updatedAt     DateTime   @db.Timestamptz(6)
+  createdAt     DateTime?  @default(now()) @db.Timestamptz(6)
+  updatedAt     DateTime?  @db.Timestamptz(6)
   token         Tokens?
   basket        Baskets?
   comments      Comments[]
 }
 
 model Tokens {
-  id        Int      @id @default(autoincrement())
-  refresh   String   @unique
-  userId    Int      @unique
-  user      Users    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  updatedAt DateTime @db.Timestamptz(6)
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  id        Int       @id @default(autoincrement())
+  refresh   String    @unique
+  userId    Int       @unique
+  user      Users     @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedAt DateTime? @db.Timestamptz(6)
+  createdAt DateTime? @default(now()) @db.Timestamptz(6)
 }
 
 model Baskets {
@@ -41,13 +46,13 @@ model Baskets {
 }
 
 model BasketPosts {
-  id        Int      @id @default(autoincrement())
+  id        Int       @id @default(autoincrement())
   postId    Int
-  post      Posts    @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  post      Posts     @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   basketId  Int
-  basket    Baskets  @relation(fields: [basketId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  updatedAt DateTime @db.Timestamptz(6)
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  basket    Baskets   @relation(fields: [basketId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedAt DateTime? @db.Timestamptz(6)
+  createdAt DateTime? @default(now()) @db.Timestamptz(6)
 }
 
 model Posts {
@@ -60,8 +65,8 @@ model Posts {
   hidden       Boolean        @default(false)
   price        Float          @default(0)
   purchases    Int            @default(0)
-  updatedAt    DateTime       @db.Timestamptz(6)
-  createdAt    DateTime       @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime?      @db.Timestamptz(6)
+  createdAt    DateTime?      @default(now()) @db.Timestamptz(6)
   postImages   PostImages[]
   presentation Presentations?
   comments     Comments[]
@@ -69,31 +74,31 @@ model Posts {
 }
 
 model PostImages {
-  id        Int      @id @default(autoincrement())
-  image     String   @unique
+  id        Int       @id @default(autoincrement())
+  image     String    @unique
   postId    Int
-  post      Posts    @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  updatedAt DateTime @db.Timestamptz(6)
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  post      Posts     @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedAt DateTime? @db.Timestamptz(6)
+  createdAt DateTime? @default(now()) @db.Timestamptz(6)
 }
 
 model Presentations {
-  id           Int      @id @default(autoincrement())
-  presentation String   @unique
-  weight       Int      @default(0)
-  postId       Int      @unique
-  post         Posts    @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  updatedAt    DateTime @db.Timestamptz(6)
-  createdAt    DateTime @default(now()) @db.Timestamptz(6)
+  id           Int       @id @default(autoincrement())
+  presentation String    @unique
+  weight       Int       @default(0)
+  postId       Int       @unique
+  post         Posts     @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedAt    DateTime? @db.Timestamptz(6)
+  createdAt    DateTime? @default(now()) @db.Timestamptz(6)
 }
 
 model Comments {
-  id        Int      @id @default(autoincrement())
-  comment   String   @db.VarChar(500)
+  id        Int       @id @default(autoincrement())
+  comment   String    @db.VarChar(500)
   userId    Int
-  user      Users    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user      Users     @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   postId    Int
-  post      Posts    @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  updatedAt DateTime @db.Timestamptz(6)
-  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  post      Posts     @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedAt DateTime? @db.Timestamptz(6)
+  createdAt DateTime? @default(now()) @db.Timestamptz(6)
 }

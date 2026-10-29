@@ -3,6 +3,9 @@ import { AuthService } from './auth.service';
 import { UserModule } from '../user/user.module';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
+import { AuthController } from './auth.controller';
+import { PrismaService } from '../prisma/prisma.service';
+import { LocalStrategy } from './strategy/local.strategy';
 
 @Module({
   imports: [
@@ -13,7 +16,8 @@ import { JwtModule } from '@nestjs/jwt';
       signOptions: { expiresIn: '15m' }
     })
   ],
-  providers: [AuthService],
+  providers: [AuthService, PrismaService, LocalStrategy],
+  controllers: [AuthController],
 })
 
 export class AuthModule {}

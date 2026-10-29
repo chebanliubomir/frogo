@@ -41,7 +41,7 @@ export type UsersMinAggregateOutputType = {
   surname: string | null
   email: string | null
   password: string | null
-  role: string | null
+  role: $Enums.Roles | null
   isActivated: boolean | null
   activatedLink: string | null
   createdAt: Date | null
@@ -55,7 +55,7 @@ export type UsersMaxAggregateOutputType = {
   surname: string | null
   email: string | null
   password: string | null
-  role: string | null
+  role: $Enums.Roles | null
   isActivated: boolean | null
   activatedLink: string | null
   createdAt: Date | null
@@ -217,16 +217,16 @@ export type UsersGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 
 export type UsersGroupByOutputType = {
   id: number
-  avatar: string
+  avatar: string | null
   name: string
   surname: string
   email: string
   password: string
-  role: string
+  role: $Enums.Roles
   isActivated: boolean
   activatedLink: string | null
-  createdAt: Date
-  updatedAt: Date
+  createdAt: Date | null
+  updatedAt: Date | null
   _count: UsersCountAggregateOutputType | null
   _avg: UsersAvgAggregateOutputType | null
   _sum: UsersSumAggregateOutputType | null
@@ -254,16 +254,16 @@ export type UsersWhereInput = {
   OR?: Prisma.UsersWhereInput[]
   NOT?: Prisma.UsersWhereInput | Prisma.UsersWhereInput[]
   id?: Prisma.IntFilter<"Users"> | number
-  avatar?: Prisma.StringFilter<"Users"> | string
+  avatar?: Prisma.StringNullableFilter<"Users"> | string | null
   name?: Prisma.StringFilter<"Users"> | string
   surname?: Prisma.StringFilter<"Users"> | string
   email?: Prisma.StringFilter<"Users"> | string
   password?: Prisma.StringFilter<"Users"> | string
-  role?: Prisma.StringFilter<"Users"> | string
+  role?: Prisma.EnumRolesFilter<"Users"> | $Enums.Roles
   isActivated?: Prisma.BoolFilter<"Users"> | boolean
   activatedLink?: Prisma.StringNullableFilter<"Users"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Users"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Users"> | Date | string
+  createdAt?: Prisma.DateTimeNullableFilter<"Users"> | Date | string | null
+  updatedAt?: Prisma.DateTimeNullableFilter<"Users"> | Date | string | null
   token?: Prisma.XOR<Prisma.TokensNullableScalarRelationFilter, Prisma.TokensWhereInput> | null
   basket?: Prisma.XOR<Prisma.BasketsNullableScalarRelationFilter, Prisma.BasketsWhereInput> | null
   comments?: Prisma.CommentsListRelationFilter
@@ -271,7 +271,7 @@ export type UsersWhereInput = {
 
 export type UsersOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  avatar?: Prisma.SortOrder
+  avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   surname?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -279,8 +279,8 @@ export type UsersOrderByWithRelationInput = {
   role?: Prisma.SortOrder
   isActivated?: Prisma.SortOrder
   activatedLink?: Prisma.SortOrderInput | Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   token?: Prisma.TokensOrderByWithRelationInput
   basket?: Prisma.BasketsOrderByWithRelationInput
   comments?: Prisma.CommentsOrderByRelationAggregateInput
@@ -293,14 +293,14 @@ export type UsersWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UsersWhereInput | Prisma.UsersWhereInput[]
   OR?: Prisma.UsersWhereInput[]
   NOT?: Prisma.UsersWhereInput | Prisma.UsersWhereInput[]
-  avatar?: Prisma.StringFilter<"Users"> | string
+  avatar?: Prisma.StringNullableFilter<"Users"> | string | null
   name?: Prisma.StringFilter<"Users"> | string
   surname?: Prisma.StringFilter<"Users"> | string
   password?: Prisma.StringFilter<"Users"> | string
-  role?: Prisma.StringFilter<"Users"> | string
+  role?: Prisma.EnumRolesFilter<"Users"> | $Enums.Roles
   isActivated?: Prisma.BoolFilter<"Users"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"Users"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Users"> | Date | string
+  createdAt?: Prisma.DateTimeNullableFilter<"Users"> | Date | string | null
+  updatedAt?: Prisma.DateTimeNullableFilter<"Users"> | Date | string | null
   token?: Prisma.XOR<Prisma.TokensNullableScalarRelationFilter, Prisma.TokensWhereInput> | null
   basket?: Prisma.XOR<Prisma.BasketsNullableScalarRelationFilter, Prisma.BasketsWhereInput> | null
   comments?: Prisma.CommentsListRelationFilter
@@ -308,7 +308,7 @@ export type UsersWhereUniqueInput = Prisma.AtLeast<{
 
 export type UsersOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  avatar?: Prisma.SortOrder
+  avatar?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   surname?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -316,8 +316,8 @@ export type UsersOrderByWithAggregationInput = {
   role?: Prisma.SortOrder
   isActivated?: Prisma.SortOrder
   activatedLink?: Prisma.SortOrderInput | Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.UsersCountOrderByAggregateInput
   _avg?: Prisma.UsersAvgOrderByAggregateInput
   _max?: Prisma.UsersMaxOrderByAggregateInput
@@ -330,29 +330,29 @@ export type UsersScalarWhereWithAggregatesInput = {
   OR?: Prisma.UsersScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UsersScalarWhereWithAggregatesInput | Prisma.UsersScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Users"> | number
-  avatar?: Prisma.StringWithAggregatesFilter<"Users"> | string
+  avatar?: Prisma.StringNullableWithAggregatesFilter<"Users"> | string | null
   name?: Prisma.StringWithAggregatesFilter<"Users"> | string
   surname?: Prisma.StringWithAggregatesFilter<"Users"> | string
   email?: Prisma.StringWithAggregatesFilter<"Users"> | string
   password?: Prisma.StringWithAggregatesFilter<"Users"> | string
-  role?: Prisma.StringWithAggregatesFilter<"Users"> | string
+  role?: Prisma.EnumRolesWithAggregatesFilter<"Users"> | $Enums.Roles
   isActivated?: Prisma.BoolWithAggregatesFilter<"Users"> | boolean
   activatedLink?: Prisma.StringNullableWithAggregatesFilter<"Users"> | string | null
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Users"> | Date | string
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Users"> | Date | string
+  createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Users"> | Date | string | null
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Users"> | Date | string | null
 }
 
 export type UsersCreateInput = {
-  avatar: string
+  avatar?: string | null
   name: string
   surname: string
   email: string
   password: string
-  role?: string
+  role?: $Enums.Roles
   isActivated?: boolean
   activatedLink?: string | null
-  createdAt?: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
   token?: Prisma.TokensCreateNestedOneWithoutUserInput
   basket?: Prisma.BasketsCreateNestedOneWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
@@ -360,32 +360,32 @@ export type UsersCreateInput = {
 
 export type UsersUncheckedCreateInput = {
   id?: number
-  avatar: string
+  avatar?: string | null
   name: string
   surname: string
   email: string
   password: string
-  role?: string
+  role?: $Enums.Roles
   isActivated?: boolean
   activatedLink?: string | null
-  createdAt?: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
   token?: Prisma.TokensUncheckedCreateNestedOneWithoutUserInput
   basket?: Prisma.BasketsUncheckedCreateNestedOneWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UsersUpdateInput = {
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   surname?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   isActivated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activatedLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   token?: Prisma.TokensUpdateOneWithoutUserNestedInput
   basket?: Prisma.BasketsUpdateOneWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
@@ -393,16 +393,16 @@ export type UsersUpdateInput = {
 
 export type UsersUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   surname?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   isActivated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activatedLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   token?: Prisma.TokensUncheckedUpdateOneWithoutUserNestedInput
   basket?: Prisma.BasketsUncheckedUpdateOneWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
@@ -410,43 +410,43 @@ export type UsersUncheckedUpdateInput = {
 
 export type UsersCreateManyInput = {
   id?: number
-  avatar: string
+  avatar?: string | null
   name: string
   surname: string
   email: string
   password: string
-  role?: string
+  role?: $Enums.Roles
   isActivated?: boolean
   activatedLink?: string | null
-  createdAt?: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
 }
 
 export type UsersUpdateManyMutationInput = {
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   surname?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   isActivated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activatedLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UsersUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   surname?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   isActivated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activatedLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type UsersCountOrderByAggregateInput = {
@@ -504,20 +504,24 @@ export type UsersScalarRelationFilter = {
   isNot?: Prisma.UsersWhereInput
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type EnumRolesFieldUpdateOperationsInput = {
+  set?: $Enums.Roles
 }
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -571,32 +575,32 @@ export type UsersUpdateOneRequiredWithoutCommentsNestedInput = {
 }
 
 export type UsersCreateWithoutTokenInput = {
-  avatar: string
+  avatar?: string | null
   name: string
   surname: string
   email: string
   password: string
-  role?: string
+  role?: $Enums.Roles
   isActivated?: boolean
   activatedLink?: string | null
-  createdAt?: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
   basket?: Prisma.BasketsCreateNestedOneWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
 }
 
 export type UsersUncheckedCreateWithoutTokenInput = {
   id?: number
-  avatar: string
+  avatar?: string | null
   name: string
   surname: string
   email: string
   password: string
-  role?: string
+  role?: $Enums.Roles
   isActivated?: boolean
   activatedLink?: string | null
-  createdAt?: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
   basket?: Prisma.BasketsUncheckedCreateNestedOneWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
 }
@@ -618,63 +622,63 @@ export type UsersUpdateToOneWithWhereWithoutTokenInput = {
 }
 
 export type UsersUpdateWithoutTokenInput = {
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   surname?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   isActivated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activatedLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   basket?: Prisma.BasketsUpdateOneWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
 }
 
 export type UsersUncheckedUpdateWithoutTokenInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   surname?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   isActivated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activatedLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   basket?: Prisma.BasketsUncheckedUpdateOneWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UsersCreateWithoutBasketInput = {
-  avatar: string
+  avatar?: string | null
   name: string
   surname: string
   email: string
   password: string
-  role?: string
+  role?: $Enums.Roles
   isActivated?: boolean
   activatedLink?: string | null
-  createdAt?: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
   token?: Prisma.TokensCreateNestedOneWithoutUserInput
   comments?: Prisma.CommentsCreateNestedManyWithoutUserInput
 }
 
 export type UsersUncheckedCreateWithoutBasketInput = {
   id?: number
-  avatar: string
+  avatar?: string | null
   name: string
   surname: string
   email: string
   password: string
-  role?: string
+  role?: $Enums.Roles
   isActivated?: boolean
   activatedLink?: string | null
-  createdAt?: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
   token?: Prisma.TokensUncheckedCreateNestedOneWithoutUserInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutUserInput
 }
@@ -696,63 +700,63 @@ export type UsersUpdateToOneWithWhereWithoutBasketInput = {
 }
 
 export type UsersUpdateWithoutBasketInput = {
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   surname?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   isActivated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activatedLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   token?: Prisma.TokensUpdateOneWithoutUserNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutUserNestedInput
 }
 
 export type UsersUncheckedUpdateWithoutBasketInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   surname?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   isActivated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activatedLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   token?: Prisma.TokensUncheckedUpdateOneWithoutUserNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UsersCreateWithoutCommentsInput = {
-  avatar: string
+  avatar?: string | null
   name: string
   surname: string
   email: string
   password: string
-  role?: string
+  role?: $Enums.Roles
   isActivated?: boolean
   activatedLink?: string | null
-  createdAt?: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
   token?: Prisma.TokensCreateNestedOneWithoutUserInput
   basket?: Prisma.BasketsCreateNestedOneWithoutUserInput
 }
 
 export type UsersUncheckedCreateWithoutCommentsInput = {
   id?: number
-  avatar: string
+  avatar?: string | null
   name: string
   surname: string
   email: string
   password: string
-  role?: string
+  role?: $Enums.Roles
   isActivated?: boolean
   activatedLink?: string | null
-  createdAt?: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string | null
+  updatedAt?: Date | string | null
   token?: Prisma.TokensUncheckedCreateNestedOneWithoutUserInput
   basket?: Prisma.BasketsUncheckedCreateNestedOneWithoutUserInput
 }
@@ -774,32 +778,32 @@ export type UsersUpdateToOneWithWhereWithoutCommentsInput = {
 }
 
 export type UsersUpdateWithoutCommentsInput = {
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   surname?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   isActivated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activatedLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   token?: Prisma.TokensUpdateOneWithoutUserNestedInput
   basket?: Prisma.BasketsUpdateOneWithoutUserNestedInput
 }
 
 export type UsersUncheckedUpdateWithoutCommentsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  avatar?: Prisma.StringFieldUpdateOperationsInput | string
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   surname?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRolesFieldUpdateOperationsInput | $Enums.Roles
   isActivated?: Prisma.BoolFieldUpdateOperationsInput | boolean
   activatedLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   token?: Prisma.TokensUncheckedUpdateOneWithoutUserNestedInput
   basket?: Prisma.BasketsUncheckedUpdateOneWithoutUserNestedInput
 }
@@ -914,16 +918,16 @@ export type $UsersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    avatar: string
+    avatar: string | null
     name: string
     surname: string
     email: string
     password: string
-    role: string
+    role: $Enums.Roles
     isActivated: boolean
     activatedLink: string | null
-    createdAt: Date
-    updatedAt: Date
+    createdAt: Date | null
+    updatedAt: Date | null
   }, ExtArgs["result"]["users"]>
   composites: {}
 }
@@ -1356,7 +1360,7 @@ export interface UsersFieldRefs {
   readonly surname: Prisma.FieldRef<"Users", 'String'>
   readonly email: Prisma.FieldRef<"Users", 'String'>
   readonly password: Prisma.FieldRef<"Users", 'String'>
-  readonly role: Prisma.FieldRef<"Users", 'String'>
+  readonly role: Prisma.FieldRef<"Users", 'Roles'>
   readonly isActivated: Prisma.FieldRef<"Users", 'Boolean'>
   readonly activatedLink: Prisma.FieldRef<"Users", 'String'>
   readonly createdAt: Prisma.FieldRef<"Users", 'DateTime'>

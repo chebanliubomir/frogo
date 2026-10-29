@@ -198,8 +198,8 @@ export type PresentationsGroupByOutputType = {
   presentation: string
   weight: number
   postId: number
-  updatedAt: Date
-  createdAt: Date
+  updatedAt: Date | null
+  createdAt: Date | null
   _count: PresentationsCountAggregateOutputType | null
   _avg: PresentationsAvgAggregateOutputType | null
   _sum: PresentationsSumAggregateOutputType | null
@@ -230,8 +230,8 @@ export type PresentationsWhereInput = {
   presentation?: Prisma.StringFilter<"Presentations"> | string
   weight?: Prisma.IntFilter<"Presentations"> | number
   postId?: Prisma.IntFilter<"Presentations"> | number
-  updatedAt?: Prisma.DateTimeFilter<"Presentations"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"Presentations"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Presentations"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"Presentations"> | Date | string | null
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
 }
 
@@ -240,8 +240,8 @@ export type PresentationsOrderByWithRelationInput = {
   presentation?: Prisma.SortOrder
   weight?: Prisma.SortOrder
   postId?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   post?: Prisma.PostsOrderByWithRelationInput
 }
 
@@ -253,8 +253,8 @@ export type PresentationsWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.PresentationsWhereInput[]
   NOT?: Prisma.PresentationsWhereInput | Prisma.PresentationsWhereInput[]
   weight?: Prisma.IntFilter<"Presentations"> | number
-  updatedAt?: Prisma.DateTimeFilter<"Presentations"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"Presentations"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Presentations"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"Presentations"> | Date | string | null
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
 }, "id" | "presentation" | "postId">
 
@@ -263,8 +263,8 @@ export type PresentationsOrderByWithAggregationInput = {
   presentation?: Prisma.SortOrder
   weight?: Prisma.SortOrder
   postId?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PresentationsCountOrderByAggregateInput
   _avg?: Prisma.PresentationsAvgOrderByAggregateInput
   _max?: Prisma.PresentationsMaxOrderByAggregateInput
@@ -280,15 +280,15 @@ export type PresentationsScalarWhereWithAggregatesInput = {
   presentation?: Prisma.StringWithAggregatesFilter<"Presentations"> | string
   weight?: Prisma.IntWithAggregatesFilter<"Presentations"> | number
   postId?: Prisma.IntWithAggregatesFilter<"Presentations"> | number
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Presentations"> | Date | string
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Presentations"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Presentations"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Presentations"> | Date | string | null
 }
 
 export type PresentationsCreateInput = {
   presentation: string
   weight?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   post: Prisma.PostsCreateNestedOneWithoutPresentationInput
 }
 
@@ -297,15 +297,15 @@ export type PresentationsUncheckedCreateInput = {
   presentation: string
   weight?: number
   postId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type PresentationsUpdateInput = {
   presentation?: Prisma.StringFieldUpdateOperationsInput | string
   weight?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   post?: Prisma.PostsUpdateOneRequiredWithoutPresentationNestedInput
 }
 
@@ -314,8 +314,8 @@ export type PresentationsUncheckedUpdateInput = {
   presentation?: Prisma.StringFieldUpdateOperationsInput | string
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PresentationsCreateManyInput = {
@@ -323,15 +323,15 @@ export type PresentationsCreateManyInput = {
   presentation: string
   weight?: number
   postId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type PresentationsUpdateManyMutationInput = {
   presentation?: Prisma.StringFieldUpdateOperationsInput | string
   weight?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PresentationsUncheckedUpdateManyInput = {
@@ -339,8 +339,8 @@ export type PresentationsUncheckedUpdateManyInput = {
   presentation?: Prisma.StringFieldUpdateOperationsInput | string
   weight?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PresentationsNullableScalarRelationFilter = {
@@ -422,16 +422,16 @@ export type PresentationsUncheckedUpdateOneWithoutPostNestedInput = {
 export type PresentationsCreateWithoutPostInput = {
   presentation: string
   weight?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type PresentationsUncheckedCreateWithoutPostInput = {
   id?: number
   presentation: string
   weight?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type PresentationsCreateOrConnectWithoutPostInput = {
@@ -453,16 +453,16 @@ export type PresentationsUpdateToOneWithWhereWithoutPostInput = {
 export type PresentationsUpdateWithoutPostInput = {
   presentation?: Prisma.StringFieldUpdateOperationsInput | string
   weight?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PresentationsUncheckedUpdateWithoutPostInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   presentation?: Prisma.StringFieldUpdateOperationsInput | string
   weight?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -527,8 +527,8 @@ export type $PresentationsPayload<ExtArgs extends runtime.Types.Extensions.Inter
     presentation: string
     weight: number
     postId: number
-    updatedAt: Date
-    createdAt: Date
+    updatedAt: Date | null
+    createdAt: Date | null
   }, ExtArgs["result"]["presentations"]>
   composites: {}
 }

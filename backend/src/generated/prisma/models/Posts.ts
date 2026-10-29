@@ -241,8 +241,8 @@ export type PostsGroupByOutputType = {
   hidden: boolean
   price: number
   purchases: number
-  updatedAt: Date
-  createdAt: Date
+  updatedAt: Date | null
+  createdAt: Date | null
   _count: PostsCountAggregateOutputType | null
   _avg: PostsAvgAggregateOutputType | null
   _sum: PostsSumAggregateOutputType | null
@@ -278,8 +278,8 @@ export type PostsWhereInput = {
   hidden?: Prisma.BoolFilter<"Posts"> | boolean
   price?: Prisma.FloatFilter<"Posts"> | number
   purchases?: Prisma.IntFilter<"Posts"> | number
-  updatedAt?: Prisma.DateTimeFilter<"Posts"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"Posts"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Posts"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"Posts"> | Date | string | null
   postImages?: Prisma.PostImagesListRelationFilter
   presentation?: Prisma.XOR<Prisma.PresentationsNullableScalarRelationFilter, Prisma.PresentationsWhereInput> | null
   comments?: Prisma.CommentsListRelationFilter
@@ -296,8 +296,8 @@ export type PostsOrderByWithRelationInput = {
   hidden?: Prisma.SortOrder
   price?: Prisma.SortOrder
   purchases?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   postImages?: Prisma.PostImagesOrderByRelationAggregateInput
   presentation?: Prisma.PresentationsOrderByWithRelationInput
   comments?: Prisma.CommentsOrderByRelationAggregateInput
@@ -317,8 +317,8 @@ export type PostsWhereUniqueInput = Prisma.AtLeast<{
   hidden?: Prisma.BoolFilter<"Posts"> | boolean
   price?: Prisma.FloatFilter<"Posts"> | number
   purchases?: Prisma.IntFilter<"Posts"> | number
-  updatedAt?: Prisma.DateTimeFilter<"Posts"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"Posts"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Posts"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"Posts"> | Date | string | null
   postImages?: Prisma.PostImagesListRelationFilter
   presentation?: Prisma.XOR<Prisma.PresentationsNullableScalarRelationFilter, Prisma.PresentationsWhereInput> | null
   comments?: Prisma.CommentsListRelationFilter
@@ -335,8 +335,8 @@ export type PostsOrderByWithAggregationInput = {
   hidden?: Prisma.SortOrder
   price?: Prisma.SortOrder
   purchases?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PostsCountOrderByAggregateInput
   _avg?: Prisma.PostsAvgOrderByAggregateInput
   _max?: Prisma.PostsMaxOrderByAggregateInput
@@ -357,8 +357,8 @@ export type PostsScalarWhereWithAggregatesInput = {
   hidden?: Prisma.BoolWithAggregatesFilter<"Posts"> | boolean
   price?: Prisma.FloatWithAggregatesFilter<"Posts"> | number
   purchases?: Prisma.IntWithAggregatesFilter<"Posts"> | number
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Posts"> | Date | string
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Posts"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Posts"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Posts"> | Date | string | null
 }
 
 export type PostsCreateInput = {
@@ -370,8 +370,8 @@ export type PostsCreateInput = {
   hidden?: boolean
   price?: number
   purchases?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   postImages?: Prisma.PostImagesCreateNestedManyWithoutPostInput
   presentation?: Prisma.PresentationsCreateNestedOneWithoutPostInput
   comments?: Prisma.CommentsCreateNestedManyWithoutPostInput
@@ -388,8 +388,8 @@ export type PostsUncheckedCreateInput = {
   hidden?: boolean
   price?: number
   purchases?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   postImages?: Prisma.PostImagesUncheckedCreateNestedManyWithoutPostInput
   presentation?: Prisma.PresentationsUncheckedCreateNestedOneWithoutPostInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutPostInput
@@ -405,8 +405,8 @@ export type PostsUpdateInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   postImages?: Prisma.PostImagesUpdateManyWithoutPostNestedInput
   presentation?: Prisma.PresentationsUpdateOneWithoutPostNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutPostNestedInput
@@ -423,8 +423,8 @@ export type PostsUncheckedUpdateInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   postImages?: Prisma.PostImagesUncheckedUpdateManyWithoutPostNestedInput
   presentation?: Prisma.PresentationsUncheckedUpdateOneWithoutPostNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutPostNestedInput
@@ -441,8 +441,8 @@ export type PostsCreateManyInput = {
   hidden?: boolean
   price?: number
   purchases?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type PostsUpdateManyMutationInput = {
@@ -454,8 +454,8 @@ export type PostsUpdateManyMutationInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PostsUncheckedUpdateManyInput = {
@@ -468,8 +468,8 @@ export type PostsUncheckedUpdateManyInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PostsScalarRelationFilter = {
@@ -608,8 +608,8 @@ export type PostsCreateWithoutBasketPostsInput = {
   hidden?: boolean
   price?: number
   purchases?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   postImages?: Prisma.PostImagesCreateNestedManyWithoutPostInput
   presentation?: Prisma.PresentationsCreateNestedOneWithoutPostInput
   comments?: Prisma.CommentsCreateNestedManyWithoutPostInput
@@ -625,8 +625,8 @@ export type PostsUncheckedCreateWithoutBasketPostsInput = {
   hidden?: boolean
   price?: number
   purchases?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   postImages?: Prisma.PostImagesUncheckedCreateNestedManyWithoutPostInput
   presentation?: Prisma.PresentationsUncheckedCreateNestedOneWithoutPostInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutPostInput
@@ -657,8 +657,8 @@ export type PostsUpdateWithoutBasketPostsInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   postImages?: Prisma.PostImagesUpdateManyWithoutPostNestedInput
   presentation?: Prisma.PresentationsUpdateOneWithoutPostNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutPostNestedInput
@@ -674,8 +674,8 @@ export type PostsUncheckedUpdateWithoutBasketPostsInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   postImages?: Prisma.PostImagesUncheckedUpdateManyWithoutPostNestedInput
   presentation?: Prisma.PresentationsUncheckedUpdateOneWithoutPostNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutPostNestedInput
@@ -690,8 +690,8 @@ export type PostsCreateWithoutPostImagesInput = {
   hidden?: boolean
   price?: number
   purchases?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   presentation?: Prisma.PresentationsCreateNestedOneWithoutPostInput
   comments?: Prisma.CommentsCreateNestedManyWithoutPostInput
   basketPosts?: Prisma.BasketPostsCreateNestedManyWithoutPostInput
@@ -707,8 +707,8 @@ export type PostsUncheckedCreateWithoutPostImagesInput = {
   hidden?: boolean
   price?: number
   purchases?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   presentation?: Prisma.PresentationsUncheckedCreateNestedOneWithoutPostInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutPostInput
   basketPosts?: Prisma.BasketPostsUncheckedCreateNestedManyWithoutPostInput
@@ -739,8 +739,8 @@ export type PostsUpdateWithoutPostImagesInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   presentation?: Prisma.PresentationsUpdateOneWithoutPostNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutPostNestedInput
   basketPosts?: Prisma.BasketPostsUpdateManyWithoutPostNestedInput
@@ -756,8 +756,8 @@ export type PostsUncheckedUpdateWithoutPostImagesInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   presentation?: Prisma.PresentationsUncheckedUpdateOneWithoutPostNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutPostNestedInput
   basketPosts?: Prisma.BasketPostsUncheckedUpdateManyWithoutPostNestedInput
@@ -772,8 +772,8 @@ export type PostsCreateWithoutPresentationInput = {
   hidden?: boolean
   price?: number
   purchases?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   postImages?: Prisma.PostImagesCreateNestedManyWithoutPostInput
   comments?: Prisma.CommentsCreateNestedManyWithoutPostInput
   basketPosts?: Prisma.BasketPostsCreateNestedManyWithoutPostInput
@@ -789,8 +789,8 @@ export type PostsUncheckedCreateWithoutPresentationInput = {
   hidden?: boolean
   price?: number
   purchases?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   postImages?: Prisma.PostImagesUncheckedCreateNestedManyWithoutPostInput
   comments?: Prisma.CommentsUncheckedCreateNestedManyWithoutPostInput
   basketPosts?: Prisma.BasketPostsUncheckedCreateNestedManyWithoutPostInput
@@ -821,8 +821,8 @@ export type PostsUpdateWithoutPresentationInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   postImages?: Prisma.PostImagesUpdateManyWithoutPostNestedInput
   comments?: Prisma.CommentsUpdateManyWithoutPostNestedInput
   basketPosts?: Prisma.BasketPostsUpdateManyWithoutPostNestedInput
@@ -838,8 +838,8 @@ export type PostsUncheckedUpdateWithoutPresentationInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   postImages?: Prisma.PostImagesUncheckedUpdateManyWithoutPostNestedInput
   comments?: Prisma.CommentsUncheckedUpdateManyWithoutPostNestedInput
   basketPosts?: Prisma.BasketPostsUncheckedUpdateManyWithoutPostNestedInput
@@ -854,8 +854,8 @@ export type PostsCreateWithoutCommentsInput = {
   hidden?: boolean
   price?: number
   purchases?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   postImages?: Prisma.PostImagesCreateNestedManyWithoutPostInput
   presentation?: Prisma.PresentationsCreateNestedOneWithoutPostInput
   basketPosts?: Prisma.BasketPostsCreateNestedManyWithoutPostInput
@@ -871,8 +871,8 @@ export type PostsUncheckedCreateWithoutCommentsInput = {
   hidden?: boolean
   price?: number
   purchases?: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   postImages?: Prisma.PostImagesUncheckedCreateNestedManyWithoutPostInput
   presentation?: Prisma.PresentationsUncheckedCreateNestedOneWithoutPostInput
   basketPosts?: Prisma.BasketPostsUncheckedCreateNestedManyWithoutPostInput
@@ -903,8 +903,8 @@ export type PostsUpdateWithoutCommentsInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   postImages?: Prisma.PostImagesUpdateManyWithoutPostNestedInput
   presentation?: Prisma.PresentationsUpdateOneWithoutPostNestedInput
   basketPosts?: Prisma.BasketPostsUpdateManyWithoutPostNestedInput
@@ -920,8 +920,8 @@ export type PostsUncheckedUpdateWithoutCommentsInput = {
   hidden?: Prisma.BoolFieldUpdateOperationsInput | boolean
   price?: Prisma.FloatFieldUpdateOperationsInput | number
   purchases?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   postImages?: Prisma.PostImagesUncheckedUpdateManyWithoutPostNestedInput
   presentation?: Prisma.PresentationsUncheckedUpdateOneWithoutPostNestedInput
   basketPosts?: Prisma.BasketPostsUncheckedUpdateManyWithoutPostNestedInput
@@ -1066,8 +1066,8 @@ export type $PostsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     hidden: boolean
     price: number
     purchases: number
-    updatedAt: Date
-    createdAt: Date
+    updatedAt: Date | null
+    createdAt: Date | null
   }, ExtArgs["result"]["posts"]>
   composites: {}
 }

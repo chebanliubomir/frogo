@@ -1,38 +1,41 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
+import { Users } from "../generated/prisma/client";
 
 @Injectable()
 export class UserService {
   constructor(private readonly prisma: PrismaService) {}
 
-  public async getUserById(id: number) {
+  public async getUserById(id: number): Promise<Users> {
     const user = await this.prisma.users.findUnique({ where: { id } });
     if (!user) {
-      return new BadRequestException({ message: "User not found.", code: 404 });
+      throw new BadRequestException({ message: "User not found.", code: 404 });
     }
     return user;
   }
 
-  public async getUserByEmail(email: string) {
+  public async getUserByEmail(email: string): Promise<Users> {
     const user = await this.prisma.users.findUnique({ where: { email } });
     if (!user) {
-      return new BadRequestException({ message: "User not found.", code: 404 });
+      throw new BadRequestException({ message: "User not found.", code: 404 });
     }
     return user;
   }
 
-  public async getUserByActivatedLink(activatedLink: string) {
-    const user = await this.prisma.users.findUnique({ where: { activatedLink } });
+  public async getUserByActivatedLink(activatedLink: string): Promise<Users> {
+    const user = await this.prisma.users.findUnique({
+      where: { activatedLink },
+    });
     if (!user) {
-      return new BadRequestException({ message: "User not found.", code: 404 });
+      throw new BadRequestException({ message: "User not found.", code: 404 });
     }
     return user;
   }
 
-  public async getAllUsers() {
-    const users = this.prisma.users.findMany()
+  public async getAllUsers():Promise<Users[]> {
+    const users = this.prisma.users.findMany();
     if (!users) {
-      return new BadRequestException({ message: "User not found.", code: 404 });
+      throw new BadRequestException({ message: "User not found.", code: 404 });
     }
     return users;
   }
