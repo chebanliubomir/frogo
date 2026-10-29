@@ -191,8 +191,8 @@ export type BasketPostsGroupByOutputType = {
   id: number
   postId: number
   basketId: number
-  updatedAt: Date
-  createdAt: Date
+  updatedAt: Date | null
+  createdAt: Date | null
   _count: BasketPostsCountAggregateOutputType | null
   _avg: BasketPostsAvgAggregateOutputType | null
   _sum: BasketPostsSumAggregateOutputType | null
@@ -222,8 +222,8 @@ export type BasketPostsWhereInput = {
   id?: Prisma.IntFilter<"BasketPosts"> | number
   postId?: Prisma.IntFilter<"BasketPosts"> | number
   basketId?: Prisma.IntFilter<"BasketPosts"> | number
-  updatedAt?: Prisma.DateTimeFilter<"BasketPosts"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"BasketPosts"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"BasketPosts"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"BasketPosts"> | Date | string | null
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
   basket?: Prisma.XOR<Prisma.BasketsScalarRelationFilter, Prisma.BasketsWhereInput>
 }
@@ -232,8 +232,8 @@ export type BasketPostsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   postId?: Prisma.SortOrder
   basketId?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   post?: Prisma.PostsOrderByWithRelationInput
   basket?: Prisma.BasketsOrderByWithRelationInput
 }
@@ -245,8 +245,8 @@ export type BasketPostsWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.BasketPostsWhereInput | Prisma.BasketPostsWhereInput[]
   postId?: Prisma.IntFilter<"BasketPosts"> | number
   basketId?: Prisma.IntFilter<"BasketPosts"> | number
-  updatedAt?: Prisma.DateTimeFilter<"BasketPosts"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"BasketPosts"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"BasketPosts"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"BasketPosts"> | Date | string | null
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
   basket?: Prisma.XOR<Prisma.BasketsScalarRelationFilter, Prisma.BasketsWhereInput>
 }, "id">
@@ -255,8 +255,8 @@ export type BasketPostsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   postId?: Prisma.SortOrder
   basketId?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BasketPostsCountOrderByAggregateInput
   _avg?: Prisma.BasketPostsAvgOrderByAggregateInput
   _max?: Prisma.BasketPostsMaxOrderByAggregateInput
@@ -271,13 +271,13 @@ export type BasketPostsScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"BasketPosts"> | number
   postId?: Prisma.IntWithAggregatesFilter<"BasketPosts"> | number
   basketId?: Prisma.IntWithAggregatesFilter<"BasketPosts"> | number
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"BasketPosts"> | Date | string
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"BasketPosts"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BasketPosts"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BasketPosts"> | Date | string | null
 }
 
 export type BasketPostsCreateInput = {
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   post: Prisma.PostsCreateNestedOneWithoutBasketPostsInput
   basket: Prisma.BasketsCreateNestedOneWithoutBasketPostsInput
 }
@@ -286,13 +286,13 @@ export type BasketPostsUncheckedCreateInput = {
   id?: number
   postId: number
   basketId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type BasketPostsUpdateInput = {
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   post?: Prisma.PostsUpdateOneRequiredWithoutBasketPostsNestedInput
   basket?: Prisma.BasketsUpdateOneRequiredWithoutBasketPostsNestedInput
 }
@@ -301,29 +301,29 @@ export type BasketPostsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.IntFieldUpdateOperationsInput | number
   basketId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BasketPostsCreateManyInput = {
   id?: number
   postId: number
   basketId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type BasketPostsUpdateManyMutationInput = {
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BasketPostsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.IntFieldUpdateOperationsInput | number
   basketId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BasketPostsListRelationFilter = {
@@ -457,16 +457,16 @@ export type BasketPostsUncheckedUpdateManyWithoutPostNestedInput = {
 }
 
 export type BasketPostsCreateWithoutBasketInput = {
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   post: Prisma.PostsCreateNestedOneWithoutBasketPostsInput
 }
 
 export type BasketPostsUncheckedCreateWithoutBasketInput = {
   id?: number
   postId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type BasketPostsCreateOrConnectWithoutBasketInput = {
@@ -502,21 +502,21 @@ export type BasketPostsScalarWhereInput = {
   id?: Prisma.IntFilter<"BasketPosts"> | number
   postId?: Prisma.IntFilter<"BasketPosts"> | number
   basketId?: Prisma.IntFilter<"BasketPosts"> | number
-  updatedAt?: Prisma.DateTimeFilter<"BasketPosts"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"BasketPosts"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"BasketPosts"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"BasketPosts"> | Date | string | null
 }
 
 export type BasketPostsCreateWithoutPostInput = {
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   basket: Prisma.BasketsCreateNestedOneWithoutBasketPostsInput
 }
 
 export type BasketPostsUncheckedCreateWithoutPostInput = {
   id?: number
   basketId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type BasketPostsCreateOrConnectWithoutPostInput = {
@@ -548,55 +548,55 @@ export type BasketPostsUpdateManyWithWhereWithoutPostInput = {
 export type BasketPostsCreateManyBasketInput = {
   id?: number
   postId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type BasketPostsUpdateWithoutBasketInput = {
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   post?: Prisma.PostsUpdateOneRequiredWithoutBasketPostsNestedInput
 }
 
 export type BasketPostsUncheckedUpdateWithoutBasketInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BasketPostsUncheckedUpdateManyWithoutBasketInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BasketPostsCreateManyPostInput = {
   id?: number
   basketId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type BasketPostsUpdateWithoutPostInput = {
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   basket?: Prisma.BasketsUpdateOneRequiredWithoutBasketPostsNestedInput
 }
 
 export type BasketPostsUncheckedUpdateWithoutPostInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   basketId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BasketPostsUncheckedUpdateManyWithoutPostInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   basketId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -663,8 +663,8 @@ export type $BasketPostsPayload<ExtArgs extends runtime.Types.Extensions.Interna
     id: number
     postId: number
     basketId: number
-    updatedAt: Date
-    createdAt: Date
+    updatedAt: Date | null
+    createdAt: Date | null
   }, ExtArgs["result"]["basketPosts"]>
   composites: {}
 }

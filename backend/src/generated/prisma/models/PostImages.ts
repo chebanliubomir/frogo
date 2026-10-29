@@ -187,8 +187,8 @@ export type PostImagesGroupByOutputType = {
   id: number
   image: string
   postId: number
-  updatedAt: Date
-  createdAt: Date
+  updatedAt: Date | null
+  createdAt: Date | null
   _count: PostImagesCountAggregateOutputType | null
   _avg: PostImagesAvgAggregateOutputType | null
   _sum: PostImagesSumAggregateOutputType | null
@@ -218,8 +218,8 @@ export type PostImagesWhereInput = {
   id?: Prisma.IntFilter<"PostImages"> | number
   image?: Prisma.StringFilter<"PostImages"> | string
   postId?: Prisma.IntFilter<"PostImages"> | number
-  updatedAt?: Prisma.DateTimeFilter<"PostImages"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"PostImages"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"PostImages"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"PostImages"> | Date | string | null
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
 }
 
@@ -227,8 +227,8 @@ export type PostImagesOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   image?: Prisma.SortOrder
   postId?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   post?: Prisma.PostsOrderByWithRelationInput
 }
 
@@ -239,8 +239,8 @@ export type PostImagesWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.PostImagesWhereInput[]
   NOT?: Prisma.PostImagesWhereInput | Prisma.PostImagesWhereInput[]
   postId?: Prisma.IntFilter<"PostImages"> | number
-  updatedAt?: Prisma.DateTimeFilter<"PostImages"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"PostImages"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"PostImages"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"PostImages"> | Date | string | null
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
 }, "id" | "image">
 
@@ -248,8 +248,8 @@ export type PostImagesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   image?: Prisma.SortOrder
   postId?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PostImagesCountOrderByAggregateInput
   _avg?: Prisma.PostImagesAvgOrderByAggregateInput
   _max?: Prisma.PostImagesMaxOrderByAggregateInput
@@ -264,14 +264,14 @@ export type PostImagesScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"PostImages"> | number
   image?: Prisma.StringWithAggregatesFilter<"PostImages"> | string
   postId?: Prisma.IntWithAggregatesFilter<"PostImages"> | number
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PostImages"> | Date | string
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"PostImages"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PostImages"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PostImages"> | Date | string | null
 }
 
 export type PostImagesCreateInput = {
   image: string
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   post: Prisma.PostsCreateNestedOneWithoutPostImagesInput
 }
 
@@ -279,14 +279,14 @@ export type PostImagesUncheckedCreateInput = {
   id?: number
   image: string
   postId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type PostImagesUpdateInput = {
   image?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   post?: Prisma.PostsUpdateOneRequiredWithoutPostImagesNestedInput
 }
 
@@ -294,30 +294,30 @@ export type PostImagesUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   image?: Prisma.StringFieldUpdateOperationsInput | string
   postId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PostImagesCreateManyInput = {
   id?: number
   image: string
   postId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type PostImagesUpdateManyMutationInput = {
   image?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PostImagesUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   image?: Prisma.StringFieldUpdateOperationsInput | string
   postId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PostImagesListRelationFilter = {
@@ -408,15 +408,15 @@ export type PostImagesUncheckedUpdateManyWithoutPostNestedInput = {
 
 export type PostImagesCreateWithoutPostInput = {
   image: string
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type PostImagesUncheckedCreateWithoutPostInput = {
   id?: number
   image: string
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type PostImagesCreateOrConnectWithoutPostInput = {
@@ -452,35 +452,35 @@ export type PostImagesScalarWhereInput = {
   id?: Prisma.IntFilter<"PostImages"> | number
   image?: Prisma.StringFilter<"PostImages"> | string
   postId?: Prisma.IntFilter<"PostImages"> | number
-  updatedAt?: Prisma.DateTimeFilter<"PostImages"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"PostImages"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"PostImages"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"PostImages"> | Date | string | null
 }
 
 export type PostImagesCreateManyPostInput = {
   id?: number
   image: string
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type PostImagesUpdateWithoutPostInput = {
   image?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PostImagesUncheckedUpdateWithoutPostInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   image?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type PostImagesUncheckedUpdateManyWithoutPostInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   image?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -540,8 +540,8 @@ export type $PostImagesPayload<ExtArgs extends runtime.Types.Extensions.Internal
     id: number
     image: string
     postId: number
-    updatedAt: Date
-    createdAt: Date
+    updatedAt: Date | null
+    createdAt: Date | null
   }, ExtArgs["result"]["postImages"]>
   composites: {}
 }

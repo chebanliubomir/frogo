@@ -187,8 +187,8 @@ export type TokensGroupByOutputType = {
   id: number
   refresh: string
   userId: number
-  updatedAt: Date
-  createdAt: Date
+  updatedAt: Date | null
+  createdAt: Date | null
   _count: TokensCountAggregateOutputType | null
   _avg: TokensAvgAggregateOutputType | null
   _sum: TokensSumAggregateOutputType | null
@@ -218,8 +218,8 @@ export type TokensWhereInput = {
   id?: Prisma.IntFilter<"Tokens"> | number
   refresh?: Prisma.StringFilter<"Tokens"> | string
   userId?: Prisma.IntFilter<"Tokens"> | number
-  updatedAt?: Prisma.DateTimeFilter<"Tokens"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"Tokens"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Tokens"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"Tokens"> | Date | string | null
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
 }
 
@@ -227,8 +227,8 @@ export type TokensOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   refresh?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UsersOrderByWithRelationInput
 }
 
@@ -239,8 +239,8 @@ export type TokensWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.TokensWhereInput | Prisma.TokensWhereInput[]
   OR?: Prisma.TokensWhereInput[]
   NOT?: Prisma.TokensWhereInput | Prisma.TokensWhereInput[]
-  updatedAt?: Prisma.DateTimeFilter<"Tokens"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"Tokens"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Tokens"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"Tokens"> | Date | string | null
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
 }, "id" | "refresh" | "userId">
 
@@ -248,8 +248,8 @@ export type TokensOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   refresh?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TokensCountOrderByAggregateInput
   _avg?: Prisma.TokensAvgOrderByAggregateInput
   _max?: Prisma.TokensMaxOrderByAggregateInput
@@ -264,14 +264,14 @@ export type TokensScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Tokens"> | number
   refresh?: Prisma.StringWithAggregatesFilter<"Tokens"> | string
   userId?: Prisma.IntWithAggregatesFilter<"Tokens"> | number
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Tokens"> | Date | string
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Tokens"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Tokens"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Tokens"> | Date | string | null
 }
 
 export type TokensCreateInput = {
   refresh: string
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   user: Prisma.UsersCreateNestedOneWithoutTokenInput
 }
 
@@ -279,14 +279,14 @@ export type TokensUncheckedCreateInput = {
   id?: number
   refresh: string
   userId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type TokensUpdateInput = {
   refresh?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UsersUpdateOneRequiredWithoutTokenNestedInput
 }
 
@@ -294,30 +294,30 @@ export type TokensUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   refresh?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TokensCreateManyInput = {
   id?: number
   refresh: string
   userId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type TokensUpdateManyMutationInput = {
   refresh?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TokensUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   refresh?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TokensNullableScalarRelationFilter = {
@@ -393,15 +393,15 @@ export type TokensUncheckedUpdateOneWithoutUserNestedInput = {
 
 export type TokensCreateWithoutUserInput = {
   refresh: string
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type TokensUncheckedCreateWithoutUserInput = {
   id?: number
   refresh: string
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type TokensCreateOrConnectWithoutUserInput = {
@@ -422,15 +422,15 @@ export type TokensUpdateToOneWithWhereWithoutUserInput = {
 
 export type TokensUpdateWithoutUserInput = {
   refresh?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type TokensUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   refresh?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -490,8 +490,8 @@ export type $TokensPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     id: number
     refresh: string
     userId: number
-    updatedAt: Date
-    createdAt: Date
+    updatedAt: Date | null
+    createdAt: Date | null
   }, ExtArgs["result"]["tokens"]>
   composites: {}
 }

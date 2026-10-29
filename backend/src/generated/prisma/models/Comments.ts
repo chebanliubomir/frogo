@@ -198,8 +198,8 @@ export type CommentsGroupByOutputType = {
   comment: string
   userId: number
   postId: number
-  updatedAt: Date
-  createdAt: Date
+  updatedAt: Date | null
+  createdAt: Date | null
   _count: CommentsCountAggregateOutputType | null
   _avg: CommentsAvgAggregateOutputType | null
   _sum: CommentsSumAggregateOutputType | null
@@ -230,8 +230,8 @@ export type CommentsWhereInput = {
   comment?: Prisma.StringFilter<"Comments"> | string
   userId?: Prisma.IntFilter<"Comments"> | number
   postId?: Prisma.IntFilter<"Comments"> | number
-  updatedAt?: Prisma.DateTimeFilter<"Comments"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"Comments"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Comments"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"Comments"> | Date | string | null
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
 }
@@ -241,8 +241,8 @@ export type CommentsOrderByWithRelationInput = {
   comment?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   postId?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UsersOrderByWithRelationInput
   post?: Prisma.PostsOrderByWithRelationInput
 }
@@ -255,8 +255,8 @@ export type CommentsWhereUniqueInput = Prisma.AtLeast<{
   comment?: Prisma.StringFilter<"Comments"> | string
   userId?: Prisma.IntFilter<"Comments"> | number
   postId?: Prisma.IntFilter<"Comments"> | number
-  updatedAt?: Prisma.DateTimeFilter<"Comments"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"Comments"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Comments"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"Comments"> | Date | string | null
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
   post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
 }, "id">
@@ -266,8 +266,8 @@ export type CommentsOrderByWithAggregationInput = {
   comment?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   postId?: Prisma.SortOrder
-  updatedAt?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CommentsCountOrderByAggregateInput
   _avg?: Prisma.CommentsAvgOrderByAggregateInput
   _max?: Prisma.CommentsMaxOrderByAggregateInput
@@ -283,14 +283,14 @@ export type CommentsScalarWhereWithAggregatesInput = {
   comment?: Prisma.StringWithAggregatesFilter<"Comments"> | string
   userId?: Prisma.IntWithAggregatesFilter<"Comments"> | number
   postId?: Prisma.IntWithAggregatesFilter<"Comments"> | number
-  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Comments"> | Date | string
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Comments"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Comments"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Comments"> | Date | string | null
 }
 
 export type CommentsCreateInput = {
   comment: string
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   user: Prisma.UsersCreateNestedOneWithoutCommentsInput
   post: Prisma.PostsCreateNestedOneWithoutCommentsInput
 }
@@ -300,14 +300,14 @@ export type CommentsUncheckedCreateInput = {
   comment: string
   userId: number
   postId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type CommentsUpdateInput = {
   comment?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UsersUpdateOneRequiredWithoutCommentsNestedInput
   post?: Prisma.PostsUpdateOneRequiredWithoutCommentsNestedInput
 }
@@ -317,8 +317,8 @@ export type CommentsUncheckedUpdateInput = {
   comment?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type CommentsCreateManyInput = {
@@ -326,14 +326,14 @@ export type CommentsCreateManyInput = {
   comment: string
   userId: number
   postId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type CommentsUpdateManyMutationInput = {
   comment?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type CommentsUncheckedUpdateManyInput = {
@@ -341,8 +341,8 @@ export type CommentsUncheckedUpdateManyInput = {
   comment?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   postId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type CommentsListRelationFilter = {
@@ -480,8 +480,8 @@ export type CommentsUncheckedUpdateManyWithoutPostNestedInput = {
 
 export type CommentsCreateWithoutUserInput = {
   comment: string
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   post: Prisma.PostsCreateNestedOneWithoutCommentsInput
 }
 
@@ -489,8 +489,8 @@ export type CommentsUncheckedCreateWithoutUserInput = {
   id?: number
   comment: string
   postId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type CommentsCreateOrConnectWithoutUserInput = {
@@ -527,14 +527,14 @@ export type CommentsScalarWhereInput = {
   comment?: Prisma.StringFilter<"Comments"> | string
   userId?: Prisma.IntFilter<"Comments"> | number
   postId?: Prisma.IntFilter<"Comments"> | number
-  updatedAt?: Prisma.DateTimeFilter<"Comments"> | Date | string
-  createdAt?: Prisma.DateTimeFilter<"Comments"> | Date | string
+  updatedAt?: Prisma.DateTimeNullableFilter<"Comments"> | Date | string | null
+  createdAt?: Prisma.DateTimeNullableFilter<"Comments"> | Date | string | null
 }
 
 export type CommentsCreateWithoutPostInput = {
   comment: string
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
   user: Prisma.UsersCreateNestedOneWithoutCommentsInput
 }
 
@@ -542,8 +542,8 @@ export type CommentsUncheckedCreateWithoutPostInput = {
   id?: number
   comment: string
   userId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type CommentsCreateOrConnectWithoutPostInput = {
@@ -576,14 +576,14 @@ export type CommentsCreateManyUserInput = {
   id?: number
   comment: string
   postId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type CommentsUpdateWithoutUserInput = {
   comment?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   post?: Prisma.PostsUpdateOneRequiredWithoutCommentsNestedInput
 }
 
@@ -591,30 +591,30 @@ export type CommentsUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.StringFieldUpdateOperationsInput | string
   postId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type CommentsUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.StringFieldUpdateOperationsInput | string
   postId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type CommentsCreateManyPostInput = {
   id?: number
   comment: string
   userId: number
-  updatedAt: Date | string
-  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  createdAt?: Date | string | null
 }
 
 export type CommentsUpdateWithoutPostInput = {
   comment?: Prisma.StringFieldUpdateOperationsInput | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UsersUpdateOneRequiredWithoutCommentsNestedInput
 }
 
@@ -622,16 +622,16 @@ export type CommentsUncheckedUpdateWithoutPostInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type CommentsUncheckedUpdateManyWithoutPostInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   comment?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -703,8 +703,8 @@ export type $CommentsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     comment: string
     userId: number
     postId: number
-    updatedAt: Date
-    createdAt: Date
+    updatedAt: Date | null
+    createdAt: Date | null
   }, ExtArgs["result"]["comments"]>
   composites: {}
 }
