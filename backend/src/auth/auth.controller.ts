@@ -30,7 +30,7 @@ export class AuthController {
     type: UserEnity,
   })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
-  @UseGuards(JwtAuthGuard)
+  // @UseGuards(JwtAuthGuard)
   @Post("registration")
   public async registration(@Body() registration: AuthDto) {
     return await this.auth.registration(registration);

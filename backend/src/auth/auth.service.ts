@@ -35,6 +35,7 @@ export class AuthService {
 
   public async registration({ email, password }: AuthDto) {
     const user = await this.prisma.users.findUnique({ where: { email } });
+    
   }
 
   public async login(payload: AuthDto) {
