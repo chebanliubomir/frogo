@@ -8,15 +8,15 @@ import {
 } from "@nestjs/common";
 import { AuthService } from "./auth.service";
 import { LocalAuthGuard } from "./guards/local-auth.guard";
-import { AuthDto } from "./dto/auth.dto";
 import { ApiOperation, ApiParam, ApiResponse } from "@nestjs/swagger";
 import { UserEnity } from "../user/entities/user.entity";
 import type { RequestUser } from "./interfaces/request-user.interface";
-import { JwtAuthGuard } from "./guards/jwt-auth.guard";
+import { RegistrationDto } from "./dto/registration.dto";
+import { LoginDto } from "./dto/login.dto";
 
 @Controller("auth")
 export class AuthController {
-  constructor(private readonly auth: AuthService) {}
+  constructor(private readonly auth: AuthService) { }
 
   @ApiOperation({ summary: "Registration user" })
   @ApiParam({
@@ -30,9 +30,8 @@ export class AuthController {
     type: UserEnity,
   })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
-  // @UseGuards(JwtAuthGuard)
   @Post("registration")
-  public async registration(@Body() registration: AuthDto) {
+  public async registration(@Body() registration: RegistrationDto) {
     return await this.auth.registration(registration);
   }
 
@@ -51,7 +50,7 @@ export class AuthController {
   @UseGuards(LocalAuthGuard)
   @Post("login")
   public async login(
-    @Body() _body: AuthDto,
+    @Body() _body: LoginDto,
     @Req() req: RequestUser
   ) {
     return await this.auth.login(req.user);

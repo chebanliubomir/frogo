@@ -7,11 +7,13 @@ import {
 } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { UserService } from "../user/user.service";
-import { AuthDto } from "./dto/auth.dto";
 import { UserEnity } from "../user/entities/user.entity";
 import { JwtService } from "@nestjs/jwt";
 import { v4 as uuidv4 } from "uuid";
 import { plainToInstance } from "class-transformer";
+import { RegistrationDto } from "./dto/registration.dto";
+import { LoginDto } from "./dto/login.dto";
+import { Token } from "./interfaces/token.interface";
 
 @Injectable()
 export class AuthService {
@@ -21,46 +23,53 @@ export class AuthService {
         private readonly jwt: JwtService,
     ) { }
 
-    public async validateUser(email: string, password: string) {
+    public async validateUser(email: string, password: string): Promise<UserEnity> {
         const user = await this.user.getUserByEmail(email);
-        const isPasswordValid = await bcrypt.compare(password, user.password);
-        if (!isPasswordValid) {
+        const isPasswordValid = user ? await bcrypt.compare(password, user.password) : false;
+        if (!user || !isPasswordValid) {
             throw new UnauthorizedException({
-                message: "Wrong password",
-                code: 404,
+                message: "Incorrect login or password",
+                code: 401,
             });
         }
+
         return plainToInstance(UserEnity, user);
     }
 
-    public async registration({ email, password }: AuthDto) {
-        const user = await this.prisma.users.findUnique({ where: { email } });
+    public async registration({ name, surname, email, password }: RegistrationDto): Promise<Token> {
+        const user = await this.user.getUserByEmail(email);
         if (user) {
-            throw new UnauthorizedException({
+            throw new ConflictException({
                 message: "User exists.",
-                code: 404,
+                code: 409,
             });
         }
 
         const hashPassword = await bcrypt.hash(password, 5)
 
+        const activatedLinkUuid = uuidv4()
+
         const createUser = await this.prisma.users.create({
             data: {
                 avatar: 'sddf',
-                name: 'test',
-                surname: 'test',
+                name,
+                surname,
                 email,
                 password: hashPassword,
-                activatedLink: uuidv4()
+                activatedLink: activatedLinkUuid
             }
         })
 
         const payload = plainToInstance(UserEnity, createUser)
 
-        return this.jwt.sign({ ...payload })
+        return {
+            accessToken: this.jwt.sign({ ...payload })
+        }
     }
 
-    public async login(payload: AuthDto) {
-        return this.jwt.sign({ ...payload });
+    public async login(payload: LoginDto): Promise<Token> {
+        return {
+            accessToken: this.jwt.sign({ ...payload })
+        }
     }
 }

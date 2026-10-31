@@ -15,7 +15,7 @@ import { JwtStrategy } from './strategy/jwt.strategy';
     PassportModule,
     JwtModule.register({
       secret: process.env.JWT_SECRET,
-      signOptions: {expiresIn: '15m'}
+      signOptions: { expiresIn: '15m' }
     })
   ],
   providers: [AuthService, PrismaService, LocalStrategy, JwtStrategy],
@@ -23,4 +23,4 @@ import { JwtStrategy } from './strategy/jwt.strategy';
   exports: [PassportModule]
 })
 
-export class AuthModule {}
+export class AuthModule { }
