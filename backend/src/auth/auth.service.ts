@@ -1,7 +1,6 @@
 import "dotenv/config";
 import bcrypt from "bcrypt";
 import {
-    ConflictException,
     Injectable,
     UnauthorizedException,
 } from "@nestjs/common";
@@ -57,7 +56,7 @@ export class AuthService {
 
         const payload = plainToInstance(UserEnity, createUser)
 
-        return this.jwt.sign({ ...payload })
+        return this.login({ ...payload })
     }
 
     public async login(payload: AuthDto) {
