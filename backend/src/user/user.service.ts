@@ -4,7 +4,7 @@ import { Users } from "../generated/prisma/client";
 
 @Injectable()
 export class UserService {
-  constructor(private readonly prisma: PrismaService) { }
+  constructor(private readonly prisma: PrismaService) {}
 
   public async getUserById(id: number): Promise<Users | null> {
     return await this.prisma.users.findUnique({ where: { id } });
@@ -14,7 +14,9 @@ export class UserService {
     return await this.prisma.users.findUnique({ where: { email } });
   }
 
-  public async getUserByActivatedLink(activatedLink: string): Promise<Users | null> {
+  public async getUserByActivatedLink(
+    activatedLink: string,
+  ): Promise<Users | null> {
     return await this.prisma.users.findUnique({
       where: { activatedLink },
     });
