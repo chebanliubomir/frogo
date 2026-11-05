@@ -1,14 +1,12 @@
-import {
-  ExecutionContext,
-  Injectable,
-  UnauthorizedException,
-} from "@nestjs/common";
-import { Reflector } from "@nestjs/core/services/index.js";
+import { ExecutionContext, Injectable } from "@nestjs/common";
 import { AuthGuard } from "@nestjs/passport";
 
 @Injectable()
 export class JwtAuthGuard extends AuthGuard("jwt") {
-  constructor(private reflector: Reflector) {
-    super();
+  canActivate(context: ExecutionContext) {
+    console.log(context.switchToHttp());
+    return super.canActivate(context);
   }
+
+  
 }
