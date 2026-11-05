@@ -27,7 +27,6 @@ export class UserEnity implements Users {
   password: string;
 
   @ApiProperty({ description: "User role", enum: Roles, default: Roles.USER })
-  @Exclude()
   role: Roles;
 
   @ApiProperty({ description: "User is activated status", default: false })

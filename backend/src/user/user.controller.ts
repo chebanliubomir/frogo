@@ -8,14 +8,15 @@ import {
 import { UserService } from "./user.service";
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
 import { UserEnity } from "./entities/user.entity";
+import { RoleGuard } from "../auth/guards/role.guard";
 import { Role } from "../auth/decorators/roles.decorator";
-import { Roles } from "../generated/prisma/browser";
+import { Roles } from "../generated/prisma/enums";
 
 @ApiTags("user")
 @ApiBearerAuth()
 @Controller("user")
 export class UserController {
-  constructor(private readonly userService: UserService) {}
+  constructor(private readonly userService: UserService) { }
 
   @ApiOperation({ summary: "Get all users" })
   @ApiResponse({
@@ -24,8 +25,8 @@ export class UserController {
     type: UserEnity,
   })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
-  @Role("ADMIN")
-  @UseGuards(JwtAuthGuard)
+  @Role(Roles.ADMIN)
+  @UseGuards(JwtAuthGuard, RoleGuard)
   @Get("users")
   async getAllUsers() {
     return await this.userService.getAllUsers();
