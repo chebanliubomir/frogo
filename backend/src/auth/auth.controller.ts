@@ -15,6 +15,7 @@ import type { RequestUser } from "./interfaces/request-user.interface";
 import { RegistrationDto } from "./dto/registration.dto";
 import { LoginDto } from "./dto/login.dto";
 import { Token } from "./interfaces/token.interface";
+import { RoleGuard } from "./guards/role.guard";
 @Controller("auth")
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
