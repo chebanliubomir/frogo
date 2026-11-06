@@ -1,4 +1,4 @@
-import { Reflector } from "@nestjs/core";
+import { SetMetadata } from "@nestjs/common";
 import { Roles } from "../../generated/prisma/enums";
 
-export const Role = Reflector.createDecorator<Roles>();
+export const Role = (role: Roles) => SetMetadata("Role", role);

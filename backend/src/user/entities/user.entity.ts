@@ -2,8 +2,8 @@ import { ApiProperty } from "@nestjs/swagger";
 import { Roles, Users } from "../../generated/prisma/client";
 import { Exclude } from "class-transformer";
 
-export class UserEnity implements Users {
-  constructor(partial: Partial<UserEnity>) {
+export class UserEntity implements Users {
+  constructor(partial: Partial<UserEntity>) {
     Object.assign(this, partial);
   }
 
@@ -27,7 +27,6 @@ export class UserEnity implements Users {
   password: string;
 
   @ApiProperty({ description: "User role", enum: Roles, default: Roles.USER })
-  @Exclude()
   role: Roles;
 
   @ApiProperty({ description: "User is activated status", default: false })
