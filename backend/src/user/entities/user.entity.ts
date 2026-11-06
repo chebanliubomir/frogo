@@ -2,8 +2,8 @@ import { ApiProperty } from "@nestjs/swagger";
 import { Roles, Users } from "../../generated/prisma/client";
 import { Exclude } from "class-transformer";
 
-export class UserEnity implements Users {
-  constructor(partial: Partial<UserEnity>) {
+export class UserEntity implements Users {
+  constructor(partial: Partial<UserEntity>) {
     Object.assign(this, partial);
   }
 

@@ -7,7 +7,7 @@ import {
 } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { UserService } from "../user/user.service";
-import { UserEnity } from "../user/entities/user.entity";
+import { UserEntity } from "../user/entities/user.entity";
 import { JwtService } from "@nestjs/jwt";
 import { v4 as uuidv4 } from "uuid";
 import { plainToInstance } from "class-transformer";
@@ -23,7 +23,7 @@ export class AuthService {
         private readonly jwt: JwtService,
     ) { }
 
-    public async validateUser(email: string, password: string): Promise<UserEnity> {
+    public async validateUser(email: string, password: string): Promise<UserEntity> {
         const user = await this.user.getUserByEmail(email);
         const isPasswordValid = user ? await bcrypt.compare(password, user.password) : false;
         if (!user || !isPasswordValid) {
@@ -33,7 +33,7 @@ export class AuthService {
             });
         }
 
-        return plainToInstance(UserEnity, user);
+        return plainToInstance(UserEntity, user);
     }
 
     public async registration({ name, surname, email, password }: RegistrationDto): Promise<Token> {
@@ -60,7 +60,7 @@ export class AuthService {
             }
         })
 
-        const payload = plainToInstance(UserEnity, createUser)
+        const payload = plainToInstance(UserEntity, createUser)
 
         return {
             accessToken: this.jwt.sign({ ...payload })

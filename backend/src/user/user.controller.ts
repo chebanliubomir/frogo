@@ -7,10 +7,10 @@ import {
 } from "@nestjs/swagger";
 import { UserService } from "./user.service";
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
-import { UserEnity } from "./entities/user.entity";
 import { RoleGuard } from "../auth/guards/role.guard";
 import { Role } from "../auth/decorators/roles.decorator";
 import { Roles } from "../generated/prisma/enums";
+import { UserEntity } from "./entities/user.entity";
 
 @ApiTags("user")
 @ApiBearerAuth()
@@ -22,7 +22,7 @@ export class UserController {
   @ApiResponse({
     status: HttpStatus.OK,
     description: "Success",
-    type: UserEnity,
+    type: UserEntity,
   })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Role(Roles.ADMIN)

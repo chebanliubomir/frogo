@@ -1,7 +1,8 @@
-import { BadRequestException, Injectable } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { Users } from "../generated/prisma/client";
-
+import { plainToInstance } from "class-transformer";
+import { UserEntity } from "./entities/user.entity";
 @Injectable()
 export class UserService {
   constructor(private readonly prisma: PrismaService) {}
@@ -22,7 +23,8 @@ export class UserService {
     });
   }
 
-  public async getAllUsers(): Promise<Users[]> {
-    return this.prisma.users.findMany();
+  public async getAllUsers(): Promise<UserEntity[]> {
+    const users = await this.prisma.users.findMany();
+    return users.map((user) => plainToInstance(UserEntity, user));
   }
 }

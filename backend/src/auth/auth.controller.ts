@@ -10,12 +10,11 @@ import {
 import { AuthService } from "./auth.service";
 import { LocalAuthGuard } from "./guards/local-auth.guard";
 import { ApiOperation, ApiResponse } from "@nestjs/swagger";
-import { UserEnity } from "../user/entities/user.entity";
 import type { RequestUser } from "./interfaces/request-user.interface";
 import { RegistrationDto } from "./dto/registration.dto";
 import { LoginDto } from "./dto/login.dto";
 import { Token } from "./interfaces/token.interface";
-import { RoleGuard } from "./guards/role.guard";
+import { UserEntity } from "../user/entities/user.entity";
 @Controller("auth")
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
@@ -24,7 +23,7 @@ export class AuthController {
   @ApiResponse({
     status: HttpStatus.OK,
     description: "Success",
-    type: UserEnity,
+    type: UserEntity,
   })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Post("registration")
@@ -38,7 +37,7 @@ export class AuthController {
   @ApiResponse({
     status: HttpStatus.OK,
     description: "Success",
-    type: UserEnity,
+    type: UserEntity,
   })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @UseGuards(LocalAuthGuard)
