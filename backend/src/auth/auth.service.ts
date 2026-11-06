@@ -70,7 +70,7 @@ export class AuthService {
     const createUser = await this.user.createUser({ ...payload } as Users);
 
     return {
-      accessToken: this.jwt.sign(createUser),
+      accessToken: this.jwt.sign({ ...createUser }),
     };
   }
 
