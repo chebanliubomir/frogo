@@ -7,6 +7,21 @@ import { UserEntity } from "./entities/user.entity";
 export class UserService {
   constructor(private readonly prisma: PrismaService) {}
 
+  public async createUser(user: Users): Promise<UserEntity> {
+    const createUser = await this.prisma.users.create({
+      data: {
+        avatar: user.avatar,
+        name: user.name,
+        surname: user.surname,
+        email: user.email,
+        password: user.password,
+        activatedLink: user.activatedLink
+      },
+    });
+
+    return plainToInstance(UserEntity, createUser);
+  }
+
   public async getUserById(id: number): Promise<Users | null> {
     return await this.prisma.users.findUnique({ where: { id } });
   }
