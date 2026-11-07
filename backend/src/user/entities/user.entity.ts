@@ -42,7 +42,6 @@ export class UserEntity implements Users {
   updatedAt: Date;
 
   @ApiProperty({ description: "User token" })
-  @Exclude()
   token: string;
 
   @ApiProperty({ description: "User basket" })
