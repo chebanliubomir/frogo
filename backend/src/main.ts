@@ -25,4 +25,4 @@ async function bootstrap() {
   console.log(`Application is running on: http://localhost:${process.env.PORT ?? 3000}/api`);
 }
 
-void bootstrap();
+void bootstrap()
