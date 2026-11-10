@@ -3,7 +3,7 @@ import { UserModule } from "./user/user.module";
 import { PrismaModule } from "./prisma/prisma.module";
 import { ConfigModule } from "@nestjs/config";
 import { AuthModule } from './auth/auth.module';
-import { MailModule } from './mail/mail.module';
+import { MailerModule } from './mail/mailer.module';
 
 @Module({
   imports: [
@@ -13,7 +13,7 @@ import { MailModule } from './mail/mail.module';
     }),
     UserModule,
     AuthModule,
-    MailModule,
+    MailerModule,
   ],
   providers: [],
 })
