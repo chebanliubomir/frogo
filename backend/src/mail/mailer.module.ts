@@ -4,11 +4,5 @@ import {
     MailModule,
 } from '@nestjs/mail';
 
-@Module({
-    imports: [
-        MailModule.forRoot({
-            transport: new FileMailTransport({ directory: 'var/mail' }),
-        })
-    ],
-})
+@Module({})
 export class MailerModule { }
