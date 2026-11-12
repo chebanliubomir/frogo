@@ -14,12 +14,14 @@ import { RegistrationDto } from "./dto/registration.dto";
 import { LoginDto } from "./dto/login.dto";
 import { Token } from "./interfaces/token.interface";
 import { Users } from "../generated/prisma/browser";
+import { Mailer } from "@nestjs/mail";
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly user: UserService,
     private readonly jwt: JwtService,
+    private readonly mailer: Mailer
   ) {}
 
   public async validateUser(
@@ -68,6 +70,17 @@ export class AuthService {
     };
 
     const createUser = await this.user.createUser({ ...payload } as Users);
+
+    await this.mailer.send({
+      to: email,
+      subject: "Account activation",
+      html: `
+        <div>
+          <h1>To activate your account, please follow the link below:</h1>
+          <a href="${process.env.API_URL}/auth/activate/${activatedLinkUuid}">Activate</a>
+        </div>
+      `,
+    })
 
     return {
       accessToken: this.jwt.sign({ ...createUser }),

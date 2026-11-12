@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { FileTemplateEngine, MailModule, SmtpTransport } from '@nestjs/mail';
+import { MailModule, SmtpTransport } from '@nestjs/mail';
 
 @Module({
     imports: [
