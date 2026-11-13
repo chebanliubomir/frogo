@@ -71,16 +71,16 @@ export class AuthService {
 
     const createUser = await this.user.createUser({ ...payload } as Users);
 
-    await this.mailer.send({
-      to: email,
-      subject: "Account activation",
-      html: `
-        <div>
-          <h1>To activate your account, please follow the link below:</h1>
-          <a href="${process.env.API_URL}/auth/activate/${activatedLinkUuid}">Activate</a>
-        </div>
-      `,
-    })
+    // await this.mailer.send({
+    //   to: email,
+    //   subject: "Account activation",
+    //   html: `
+    //     <div>
+    //       <h1>To activate your account, please follow the link below:</h1>
+    //       <a href="${process.env.API_URL}/auth/activate/${activatedLinkUuid}">Activate</a>
+    //     </div>
+    //   `,
+    // })
 
     return {
       accessToken: this.jwt.sign({ ...createUser }),
