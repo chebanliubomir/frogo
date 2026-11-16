@@ -15,6 +15,7 @@ import { LoginDto } from "./dto/login.dto";
 import { Token } from "./interfaces/token.interface";
 import { Users } from "../generated/prisma/browser";
 import { Mailer } from "@nestjs/mail";
+import { UserConfirmationMail } from "../notifications/user-confirmation.mail";
 
 @Injectable()
 export class AuthService {
@@ -71,15 +72,12 @@ export class AuthService {
 
     const createUser = await this.user.createUser({ ...payload } as Users);
 
-    await this.mailer.send({
+    await this.mailer.send(UserConfirmationMail, {
       to: email,
-      subject: "Account activation",
-      html: `
-        <div>
-          <h1>To activate your account, please follow the link below:</h1>
-          <a href="${process.env.API_URL}/auth/activate/${activatedLinkUuid}">Activate</a>
-        </div>
-      `,
+      data: {
+        link: activatedLinkUuid,
+        email
+      }
     })
 
     return {

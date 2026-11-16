@@ -14,7 +14,7 @@ export class UserConfirmationMail implements Mailable<UserConfirmation> {
       template: 'user-confirmation',
       context: {
         email,
-        confirmationUrl: `http://localhost:3000/api/auth/activate/${link}`,
+        confirmationUrl: `http://localhost:5000/api/auth/activate/${link}`,
       },
     };
   }
