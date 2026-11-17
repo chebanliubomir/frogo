@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { Module } from '@nestjs/common';
 import { FileTemplateEngine, MailModule, SmtpTransport } from '@nestjs/mail';
-import { join } from 'node:path';
+import { join } from 'path';
 
 @Module({
     imports: [
@@ -10,7 +10,7 @@ import { join } from 'node:path';
                 transport: new SmtpTransport({
                     url: process.env.SMTP_URL,
                 }),
-                template: new FileTemplateEngine({
+                templates: new FileTemplateEngine({
                     dir: join(__dirname, 'templates'),
                     layout: 'layout',
                 }),
