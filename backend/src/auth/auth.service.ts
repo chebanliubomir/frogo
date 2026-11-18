@@ -90,4 +90,26 @@ export class AuthService {
       accessToken: this.jwt.sign({ ...payload }),
     };
   }
+
+  public async resetPassword(email: string): Promise<void> {
+    const user = await this.user.getUserByEmail(email);
+    if (!user) {
+      throw new ConflictException({
+        message: "User not found.",
+        code: 404,
+      });
+    }
+
+    const activatedLinkUuid = uuidv4();
+
+    await this.user.updateUser(user.id, { activatedLink: activatedLinkUuid });
+    
+    await this.mailer.send(UserConfirmationMail, {
+      to: email,
+      data: {
+        link: activatedLinkUuid,
+        email
+      }
+    })
+  }
 }
