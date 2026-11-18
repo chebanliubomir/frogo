@@ -102,7 +102,7 @@ export class AuthService {
 
     const activatedLinkUuid = uuidv4();
 
-    // await this.user.updateUser(user.id, { activatedLink: activatedLinkUuid });
+    await this.user.updateUser(user.id, { activatedLink: activatedLinkUuid });
     
     await this.mailer.send(UserConfirmationMail, {
       to: email,
