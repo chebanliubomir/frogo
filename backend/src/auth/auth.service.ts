@@ -72,6 +72,7 @@ export class AuthService {
 
     const createUser = await this.user.createUser({ ...payload } as Users);
 
+    console.log('1')  
     await this.mailer.send(UserConfirmationMail, {
       to: email,
       data: {
@@ -79,6 +80,7 @@ export class AuthService {
         email
       }
     })
+    console.log('2')
 
     return {
       accessToken: this.jwt.sign({ ...createUser }),
@@ -102,7 +104,7 @@ export class AuthService {
 
     const activatedLinkUuid = uuidv4();
 
-    await this.user.updateUser(user.id, { activatedLink: activatedLinkUuid });
+    // await this.user.updateUser(user.id, { activatedLink: activatedLinkUuid });
     
     await this.mailer.send(UserConfirmationMail, {
       to: email,
