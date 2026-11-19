@@ -13,20 +13,21 @@ enum Roles {
 }
 
 model Users {
-  id            Int        @id @default(autoincrement())
-  avatar        String?
-  name          String     @db.VarChar(150)
-  surname       String     @db.VarChar(150)
-  email         String     @unique
-  password      String
-  role          Roles      @default(USER)
-  isActivated   Boolean    @default(false)
-  activatedLink String?    @unique
-  createdAt     DateTime?  @default(now()) @db.Timestamptz(6)
-  updatedAt     DateTime?  @db.Timestamptz(6)
-  token         Tokens?
-  basket        Baskets?
-  comments      Comments[]
+  id                Int        @id @default(autoincrement())
+  avatar            String?
+  name              String     @db.VarChar(150)
+  surname           String     @db.VarChar(150)
+  email             String     @unique
+  password          String
+  role              Roles      @default(USER)
+  isActivated       Boolean    @default(false)
+  activatedLink     String?    @unique
+  resetPasswordLink String?    @unique
+  createdAt         DateTime?  @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime?  @db.Timestamptz(6)
+  token             Tokens?
+  basket            Baskets?
+  comments          Comments[]
 }
 
 model Tokens {

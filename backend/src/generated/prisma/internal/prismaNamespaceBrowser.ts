@@ -87,6 +87,7 @@ export const UsersScalarFieldEnum = {
   role: 'role',
   isActivated: 'isActivated',
   activatedLink: 'activatedLink',
+  resetPasswordLink: 'resetPasswordLink',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

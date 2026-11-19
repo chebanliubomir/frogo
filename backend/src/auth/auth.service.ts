@@ -17,7 +17,7 @@ import { Token } from "./interfaces/token.interface";
 import { Users } from "../generated/prisma/browser";
 import { Mailer } from "@nestjs/mail";
 import { UserConfirmationMail } from "../notifications/user-confirmation.mail";
-import { find } from "rxjs";
+import { ResetPasswordMail } from "../notifications/reset-password.mail";
 
 @Injectable()
 export class AuthService {
@@ -94,12 +94,13 @@ export class AuthService {
   }
 
   public async activatedUserAccount(link: string): Promise<void> {
-    if(!link) {
+    if (!link) {
       throw new BadRequestException({
         message: "The link is missing or does not exist.",
         code: 404,
       });
     }
+
     const findUser = await this.user.getUserByActivatedLink(link);
     if (!findUser) {
       throw new ConflictException({
@@ -114,6 +115,34 @@ export class AuthService {
     });
   }
 
+  public async resetPassword(email: string): Promise<void> {
+    if (!email) {
+      throw new BadRequestException({
+        message: "Please provide an email.",
+        code: 404,
+      });
+    }
 
+    const findUser = await this.user.getUserByEmail(email)
+    if (!findUser) {
+      throw new ConflictException({
+        message: "User exists.",
+        code: 409,
+      });
+    }
+
+    const genarateUuidResetPasswordLink = uuidv4()
+
+    await this.user.updateUser(findUser.id, { resetPasswordLink: genarateUuidResetPasswordLink })
+
+    await this.mailer.send(ResetPasswordMail, {
+      to: email,
+      data: {
+        link: genarateUuidResetPasswordLink,
+        email
+      }
+    })
+
+  }
 
 }
