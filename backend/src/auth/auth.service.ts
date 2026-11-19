@@ -24,7 +24,7 @@ export class AuthService {
     private readonly user: UserService,
     private readonly jwt: JwtService,
     private readonly mailer: Mailer,
-  ) {}
+  ) { }
 
   public async validateUser(
     email: string,
@@ -73,7 +73,6 @@ export class AuthService {
 
     const createUser = await this.user.createUser({ ...payload } as Users);
 
-    console.log('1')  
     await this.mailer.send(UserConfirmationMail, {
       to: email,
       data: {
