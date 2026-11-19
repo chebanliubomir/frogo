@@ -38,6 +38,15 @@ export class UserService {
     });
   }
 
+  public async updateUser(id: number, data: Partial<Users>): Promise<UserEntity> {
+    const updatedUser = await this.prisma.users.update({
+      where: { id },
+      data,
+    });
+    
+    return plainToInstance(UserEntity, updatedUser);  
+  }
+
   public async getAllUsers(): Promise<UserEntity[]> {
     const users = await this.prisma.users.findMany();
     return users.map((user) => plainToInstance(UserEntity, user));
