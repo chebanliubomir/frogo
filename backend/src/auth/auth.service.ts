@@ -1,6 +1,7 @@
 import "dotenv/config";
 import bcrypt from "bcrypt";
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   UnauthorizedException,
@@ -93,6 +94,12 @@ export class AuthService {
   }
 
   public async activatedUserAccount(link: string): Promise<void> {
+    if(!link) {
+      throw new BadRequestException({
+        message: "The link is missing or does not exist.",
+        code: 404,
+      });
+    }
     const findUser = await this.user.getUserByActivatedLink(link);
     if (!findUser) {
       throw new ConflictException({
@@ -106,5 +113,7 @@ export class AuthService {
       isActivated: true,
     });
   }
+
+
 
 }
