@@ -3,6 +3,7 @@ import {
   Controller,
   HttpStatus,
   Post,
+  Query,
   Req,
   Request,
   UseGuards,
@@ -48,4 +49,14 @@ export class AuthController {
   ): Promise<Token> {
     return await this.auth.login(req.user);
   }
+
+
+  @ApiOperation({ summary: "Activate user account" })
+  @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
+  @Post("activate/:link")
+  public async activatedUserAccount(@Query('link') link: string): Promise<void> {
+    return await this.auth.activatedUserAccount(link)
+  }
+
+
 }
