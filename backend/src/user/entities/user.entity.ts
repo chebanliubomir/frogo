@@ -35,6 +35,9 @@ export class UserEntity implements Users {
   @ApiProperty({ description: "User is activated link", nullable: true })
   activatedLink: string;
 
+  @ApiProperty({ description: "User is reset password link", nullable: true })
+  resetPasswordLink: string;
+
   @ApiProperty({ description: "User creation data" })
   createdAt: Date;
 

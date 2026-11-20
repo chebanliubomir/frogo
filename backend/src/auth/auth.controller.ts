@@ -18,7 +18,7 @@ import { Token } from "./interfaces/token.interface";
 import { UserEntity } from "../user/entities/user.entity";
 @Controller("auth")
 export class AuthController {
-  constructor(private readonly auth: AuthService) {}
+  constructor(private readonly auth: AuthService) { }
 
   @ApiOperation({ summary: "Registration user" })
   @ApiResponse({
@@ -58,5 +58,12 @@ export class AuthController {
     return await this.auth.activatedUserAccount(link)
   }
 
+
+  @ApiOperation({ summary: "Reset password user account" })
+  @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
+  @Post("reset-password")
+  public async resetPassword(@Body('email') email: string): Promise<void> {
+    return await this.auth.resetPassword(email);
+  }
 
 }
