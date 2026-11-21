@@ -145,4 +145,6 @@ export class AuthService {
 
   }
 
+  public async logout() { }
+
 }
