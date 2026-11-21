@@ -66,4 +66,12 @@ export class AuthController {
     return await this.auth.resetPassword(email);
   }
 
+  @ApiOperation({ summary: "Logout user" })
+  @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
+  @Post("logout")
+  public async logout() {
+    return await this.auth.logout()
+  }
+
+
 }
