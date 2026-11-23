@@ -5,12 +5,11 @@ import {
   Post,
   Query,
   Req,
-  Request,
   UseGuards,
 } from "@nestjs/common";
 import { AuthService } from "./auth.service";
 import { LocalAuthGuard } from "./guards/local-auth.guard";
-import { ApiOperation, ApiResponse } from "@nestjs/swagger";
+import { ApiBody, ApiOperation, ApiResponse } from "@nestjs/swagger";
 import type { RequestUser } from "./interfaces/request-user.interface";
 import { RegistrationDto } from "./dto/registration.dto";
 import { LoginDto } from "./dto/login.dto";
@@ -18,7 +17,7 @@ import { Token } from "./interfaces/token.interface";
 import { UserEntity } from "../user/entities/user.entity";
 @Controller("auth")
 export class AuthController {
-  constructor(private readonly auth: AuthService) { }
+  constructor(private readonly auth: AuthService) {}
 
   @ApiOperation({ summary: "Registration user" })
   @ApiResponse({
@@ -50,28 +49,62 @@ export class AuthController {
     return await this.auth.login(req.user);
   }
 
-
   @ApiOperation({ summary: "Activate user account" })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Post("activate/:link")
-  public async activatedUserAccount(@Query('link') link: string): Promise<void> {
-    return await this.auth.activatedUserAccount(link)
+  public async activatedUserAccount(
+    @Query("link") link: string,
+  ): Promise<void> {
+    return await this.auth.activatedUserAccount(link);
   }
 
-
   @ApiOperation({ summary: "Reset password user account" })
+  @ApiBody({
+    schema: {
+      type: "object",
+      properties: {
+        email: {
+          type: "string",
+          format: "email",
+          example: "qwqzx1485@gmail.com",
+        },
+      },
+      required: ["email"],
+    },
+  })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Post("reset-password")
-  public async resetPassword(@Body('email') email: string): Promise<void> {
+  public async resetPassword(@Body("email") email: string): Promise<void> {
     return await this.auth.resetPassword(email);
+  }
+
+  @ApiOperation({ summary: "Create new password for user account" })
+  @ApiBody({
+    schema: {
+      type: "object",
+      properties: {
+        password: {
+          type: "string",
+          format: "password",
+          example: "Qwqzx1485!@",
+        },
+      },
+      required: ["password"],
+    },
+  })
+  @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
+  @Post("reset-password/:link")
+  public async confirmResetPassword(
+    @Query("link") link: string,
+    @Body("password") password: string,
+  ) {
+    return await this.auth.confirmNewPassword(link, password);
   }
 
   @ApiOperation({ summary: "Logout user" })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Post("logout")
   public async logout() {
-    return await this.auth.logout()
+    return await this.auth.logout();
   }
-
-
 }
