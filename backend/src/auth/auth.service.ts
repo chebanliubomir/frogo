@@ -146,7 +146,10 @@ export class AuthService {
     });
   }
 
-  public async confirmNewPassword(link: string, password: string) {
+  public async confirmNewPassword(
+    link: string,
+    password: string,
+  ): Promise<Token> {
     if (!link || !password) {
       throw new BadRequestException({
         message: "No correct link or password.",
@@ -158,6 +161,14 @@ export class AuthService {
     if (!findUser) {
       throw new BadRequestException({
         message: "User not found.",
+        code: 404,
+      });
+    }
+    //+++++++++++++++++++++++++++++++++++++ ???? +++++++++++++++++++++++++++++++++++
+    const comparePasswords = await bcrypt.compare(password, findUser.password);
+    if (!comparePasswords) {
+      throw new BadRequestException({
+        message: "The password is the same as the old one.",
         code: 404,
       });
     }
