@@ -166,13 +166,11 @@ export class AuthService {
 
     const updateUserPassword = await this.user.updateUser(findUser.id, {
       password: hashPassword,
-      resetPasswordLink: null
+      resetPasswordLink: null,
     });
 
     return {
       accessToken: this.jwt.sign({ ...updateUserPassword }),
     };
   }
-
-  public async logout() {}
 }

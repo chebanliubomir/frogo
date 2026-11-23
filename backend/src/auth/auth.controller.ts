@@ -5,6 +5,7 @@ import {
   Post,
   Query,
   Req,
+  Res,
   UseGuards,
 } from "@nestjs/common";
 import { AuthService } from "./auth.service";
@@ -15,6 +16,7 @@ import { RegistrationDto } from "./dto/registration.dto";
 import { LoginDto } from "./dto/login.dto";
 import { Token } from "./interfaces/token.interface";
 import { UserEntity } from "../user/entities/user.entity";
+import type { Response } from "express";
 @Controller("auth")
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
@@ -104,7 +106,7 @@ export class AuthController {
   @ApiOperation({ summary: "Logout user" })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Post("logout")
-  public async logout() {
-    return await this.auth.logout();
+  public async logout(@Res({ passthrough: true }) res: Response) {
+    res.clearCookie("accessToken");
   }
 }
