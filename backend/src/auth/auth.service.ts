@@ -131,6 +131,13 @@ export class AuthService {
       });
     }
 
+    if (findUser.resetPasswordLink) {
+      throw new ConflictException({
+        message: "The link has already been sent.",
+        code: 409,
+      });
+    }
+
     const genarateUuidResetPasswordLink = uuidv4();
 
     await this.user.updateUser(findUser.id, {
