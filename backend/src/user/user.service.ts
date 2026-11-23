@@ -15,7 +15,7 @@ export class UserService {
         surname: user.surname,
         email: user.email,
         password: user.password,
-        activatedLink: user.activatedLink
+        activatedLink: user.activatedLink,
       },
     });
 
@@ -38,13 +38,20 @@ export class UserService {
     });
   }
 
-  public async updateUser(id: number, data: Partial<Users>): Promise<UserEntity> {
+  public async getUserByResetPasswordLink(link: string) {
+    return this.prisma.users.findUnique({ where: { resetPasswordLink: link } });
+  }
+
+  public async updateUser(
+    id: number,
+    data: Partial<Users>,
+  ): Promise<UserEntity> {
     const updatedUser = await this.prisma.users.update({
       where: { id },
       data,
     });
-    
-    return plainToInstance(UserEntity, updatedUser);  
+
+    return plainToInstance(UserEntity, updatedUser);
   }
 
   public async getAllUsers(): Promise<UserEntity[]> {

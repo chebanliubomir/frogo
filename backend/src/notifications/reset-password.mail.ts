@@ -11,10 +11,10 @@ export class ResetPasswordMail implements Mailable<ResetPassword> {
   render({ link, email }: ResetPassword) {
     return {
       subject: `Your link for reset password user account for Frogo`,
-      template: 'reset-passowrd',
+      template: 'reset-password',
       context: {
         email,
-        confirmationUrl: `${process.env.SERVER_URL}/api/auth/reset-password/${link}`,
+        resetUrl: `${process.env.SERVER_URL}/api/auth/reset-password/${link}`,
       }, 
     };
   }

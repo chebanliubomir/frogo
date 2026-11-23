@@ -25,7 +25,7 @@ export class AuthService {
     private readonly user: UserService,
     private readonly jwt: JwtService,
     private readonly mailer: Mailer,
-  ) { }
+  ) {}
 
   public async validateUser(
     email: string,
@@ -78,9 +78,9 @@ export class AuthService {
       to: email,
       data: {
         link: activatedLinkUuid,
-        email
-      }
-    })
+        email,
+      },
+    });
 
     return {
       accessToken: this.jwt.sign({ ...createUser }),
@@ -123,7 +123,7 @@ export class AuthService {
       });
     }
 
-    const findUser = await this.user.getUserByEmail(email)
+    const findUser = await this.user.getUserByEmail(email);
     if (!findUser) {
       throw new ConflictException({
         message: "User exists.",
@@ -131,20 +131,64 @@ export class AuthService {
       });
     }
 
-    const genarateUuidResetPasswordLink = uuidv4()
+    if (findUser.resetPasswordLink) {
+      throw new ConflictException({
+        message: "The link has already been sent.",
+        code: 409,
+      });
+    }
 
-    await this.user.updateUser(findUser.id, { resetPasswordLink: genarateUuidResetPasswordLink })
+    const genarateUuidResetPasswordLink = uuidv4();
+
+    await this.user.updateUser(findUser.id, {
+      resetPasswordLink: genarateUuidResetPasswordLink,
+    });
 
     await this.mailer.send(ResetPasswordMail, {
       to: email,
       data: {
         link: genarateUuidResetPasswordLink,
-        email
-      }
-    })
-
+        email,
+      },
+    });
   }
 
-  public async logout() { }
+  public async confirmNewPassword(
+    link: string,
+    password: string,
+  ): Promise<Token> {
+    if (!link || !password) {
+      throw new BadRequestException({
+        message: "No correct link or password.",
+        code: 404,
+      });
+    }
 
+    const findUser = await this.user.getUserByResetPasswordLink(link);
+    if (!findUser) {
+      throw new BadRequestException({
+        message: "User not found.",
+        code: 404,
+      });
+    }
+    //+++++++++++++++++++++++++++++++++++++ ???? +++++++++++++++++++++++++++++++++++
+    const comparePasswords = await bcrypt.compare(password, findUser.password);
+    if (!comparePasswords) {
+      throw new BadRequestException({
+        message: "The password is the same as the old one.",
+        code: 404,
+      });
+    }
+
+    const hashPassword: string = await bcrypt.hash(password, 8);
+
+    const updateUserPassword = await this.user.updateUser(findUser.id, {
+      password: hashPassword,
+      resetPasswordLink: null,
+    });
+
+    return {
+      accessToken: this.jwt.sign({ ...updateUserPassword }),
+    };
+  }
 }
