@@ -9,7 +9,7 @@ import {
 import { UserService } from "../user/user.service";
 import { UserEntity } from "../user/entities/user.entity";
 import { JwtService } from "@nestjs/jwt";
-import { UUIDTypes, v4 as uuidv4 } from "uuid";
+import { v4 as uuidv4 } from "uuid";
 import { plainToInstance } from "class-transformer";
 import { RegistrationDto } from "./dto/registration.dto";
 import { LoginDto } from "./dto/login.dto";
@@ -171,9 +171,9 @@ export class AuthService {
         code: 404,
       });
     }
-    //+++++++++++++++++++++++++++++++++++++ ???? +++++++++++++++++++++++++++++++++++
+
     const comparePasswords = await bcrypt.compare(password, findUser.password);
-    if (!comparePasswords) {
+    if (comparePasswords) {
       throw new BadRequestException({
         message: "The password is the same as the old one.",
         code: 404,
