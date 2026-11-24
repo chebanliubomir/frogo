@@ -15,8 +15,8 @@ import type { RequestUser } from "./interfaces/request-user.interface";
 import { RegistrationDto } from "./dto/registration.dto";
 import { LoginDto } from "./dto/login.dto";
 import { Token } from "./interfaces/token.interface";
-import { UserEntity } from "../user/entities/user.entity";
 import type { Response } from "express";
+import { AuthResponseDto } from "./dto/auth-response.dto";
 @Controller("auth")
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
@@ -25,7 +25,7 @@ export class AuthController {
   @ApiResponse({
     status: HttpStatus.OK,
     description: "Success",
-    type: UserEntity,
+    type: AuthResponseDto,
   })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Post("registration")
@@ -39,7 +39,7 @@ export class AuthController {
   @ApiResponse({
     status: HttpStatus.OK,
     description: "Success",
-    type: UserEntity,
+    type: AuthResponseDto,
   })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @UseGuards(LocalAuthGuard)
