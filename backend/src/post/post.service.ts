@@ -7,7 +7,6 @@ export class PostService {
   constructor(prisma: PrismaService) {}
 
   create(createPostDto: CreatePostDto) {
-    const { title, description, price, hidden, presentation, postImages } = createPostDto;
-    
+    console.log(createPostDto)
   }
 }
