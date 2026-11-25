@@ -1,5 +1,6 @@
 import { ApiProperty } from "@nestjs/swagger";
 import { IsBoolean, IsNotEmpty, IsNumber, IsString } from "class-validator";
+import type { MulterFile } from "../interfaces/multer-file";
 
 export class CreatePostDto {
   @IsString()
@@ -21,4 +22,13 @@ export class CreatePostDto {
   @IsNotEmpty()
   @ApiProperty({ default: 0 })
   price: number;
+
+  @IsString()
+  @IsNotEmpty()
+  @ApiProperty()
+  presentation: MulterFile;
+
+  @IsNotEmpty()
+  @ApiProperty({ default: ["images1.jpg", "images2.jpg", "images3.jpg"] })
+  postImages: MulterFile[];
 }
