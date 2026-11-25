@@ -21,4 +21,13 @@ export class CreatePostDto {
   @IsNotEmpty()
   @ApiProperty({ default: 0 })
   price: number;
+
+  @IsString()
+  @IsNotEmpty()
+  @ApiProperty({ default: 'presentation.pptx' })
+  presentation: string;
+
+  @IsNotEmpty()
+  @ApiProperty({ default: ['images1.jpg', 'images2.jpg', 'images3.jpg'] })
+  postImages: string[]
 }
