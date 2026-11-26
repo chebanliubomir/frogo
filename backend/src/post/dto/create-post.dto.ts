@@ -25,10 +25,18 @@ export class CreatePostDto {
 
   @IsString()
   @IsNotEmpty()
-  @ApiProperty()
+  @ApiProperty({
+    type: "string",
+    format: "binary",
+    description: "Presentation file",
+  })
   presentation: MulterFile;
 
   @IsNotEmpty()
-  @ApiProperty({ default: ["images1.jpg", "images2.jpg", "images3.jpg"] })
+  @ApiProperty({
+    type: "array",
+    items: { type: "string", format: "binary" },
+    description: "Images file for post",
+  })
   postImages: MulterFile[];
 }

@@ -10,13 +10,15 @@ import {
 } from "@nestjs/common";
 import { AuthService } from "./auth.service";
 import { LocalAuthGuard } from "./guards/local-auth.guard";
-import { ApiBody, ApiOperation, ApiResponse } from "@nestjs/swagger";
+import { ApiBody, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
 import type { RequestUser } from "./interfaces/request-user.interface";
 import { RegistrationDto } from "./dto/registration.dto";
 import { LoginDto } from "./dto/login.dto";
 import { Token } from "./interfaces/token.interface";
 import type { Response } from "express";
 import { AuthResponseDto } from "./dto/auth-response.dto";
+
+@ApiTags("Authorization")
 @Controller("auth")
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
