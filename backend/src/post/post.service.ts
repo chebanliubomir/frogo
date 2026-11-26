@@ -6,7 +6,7 @@ import { PrismaService } from "../prisma/prisma.service";
 export class PostService {
   constructor(prisma: PrismaService) {}
 
-  create(createPostDto: CreatePostDto) {
-    console.log(createPostDto)
+  create(createPostDto: CreatePostDto, presentation: Express.Multer.File, postImages: Express.Multer.File[]) {
+    console.log(createPostDto, presentation, postImages)
   }
 }

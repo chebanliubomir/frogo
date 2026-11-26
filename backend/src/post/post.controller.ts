@@ -6,10 +6,12 @@ import {
   UseGuards,
   UseInterceptors,
   UploadedFile,
+  UploadedFiles,
 } from "@nestjs/common";
 import { PostService } from "./post.service";
 import { CreatePostDto } from "./dto/create-post.dto";
 import {
+  ApiBearerAuth,
   ApiConsumes,
   ApiOkResponse,
   ApiOperation,
@@ -21,11 +23,14 @@ import { Roles } from "../generated/prisma/enums";
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
 import { RoleGuard } from "../auth/guards/role.guard";
 import { PostEntity } from "./entities/post.entity";
-import { FileInterceptor } from "@nestjs/platform-express";
-import { Multer } from "multer";
+import {
+  FileFieldsInterceptor,
+  FileInterceptor,
+} from "@nestjs/platform-express";
 import type { MulterFile } from "./interfaces/multer-file";
 
 @ApiTags("Posts")
+@ApiBearerAuth()
 @Controller("post")
 export class PostController {
   constructor(private readonly postService: PostService) {}
@@ -35,13 +40,22 @@ export class PostController {
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Role(Roles.ADMIN)
   @UseGuards(JwtAuthGuard, RoleGuard)
-  @UseInterceptors(FileInterceptor("presentation"))
+  @UseInterceptors(
+    FileFieldsInterceptor([
+      { name: "presentation", maxCount: 1 },
+      { name: "postImages", maxCount: 10 },
+    ]),
+  )
   @ApiConsumes("multipart/form-data")
   @Post("create")
   create(
     @Body() createPostDto: CreatePostDto,
-    @UploadedFile() presentation: MulterFile,
+    @UploadedFiles()
+    files: {
+      presentation: Express.Multer.File;
+      postImages: Express.Multer.File[];
+    },
   ) {
-    return this.postService.create(createPostDto);
+    return this.postService.create(createPostDto, files.presentation, files.postImages);
   }
 }
