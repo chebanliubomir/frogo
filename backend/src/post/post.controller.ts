@@ -5,7 +5,6 @@ import {
   HttpStatus,
   UseGuards,
   UseInterceptors,
-  UploadedFile,
   UploadedFiles,
 } from "@nestjs/common";
 import { PostService } from "./post.service";
@@ -23,11 +22,11 @@ import { Roles } from "../generated/prisma/enums";
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
 import { RoleGuard } from "../auth/guards/role.guard";
 import { PostEntity } from "./entities/post.entity";
-import {
-  FileFieldsInterceptor,
-  FileInterceptor,
-} from "@nestjs/platform-express";
-import type { MulterFile } from "./interfaces/multer-file";
+import { FileFieldsInterceptor } from "@nestjs/platform-express";
+import { diskStorage } from "multer";
+import { extname } from "node:path";
+import { randomUUID } from "node:crypto";
+import { existsSync, mkdirSync } from "fs";
 
 @ApiTags("Posts")
 @ApiBearerAuth()
@@ -41,10 +40,26 @@ export class PostController {
   @Role(Roles.ADMIN)
   @UseGuards(JwtAuthGuard, RoleGuard)
   @UseInterceptors(
-    FileFieldsInterceptor([
-      { name: "presentation", maxCount: 1 },
-      { name: "postImages", maxCount: 10 },
-    ]),
+    FileFieldsInterceptor(
+      [
+        { name: "presentation", maxCount: 1 },
+        { name: "postImages", maxCount: 10 },
+      ],
+      {
+        storage: diskStorage({
+          destination: (req, file, callback) => {
+            const uploadPath = "./uploads";
+            if (!existsSync(uploadPath)) {
+              mkdirSync(uploadPath, { recursive: true });
+            }
+            callback(null, uploadPath);
+          },
+          filename: (req, file, callback) => {
+            callback(null, `${randomUUID()}-${extname(file.originalname)}`);
+          },
+        }),
+      },
+    ),
   )
   @ApiConsumes("multipart/form-data")
   @Post("create")
@@ -56,6 +71,10 @@ export class PostController {
       postImages: Express.Multer.File[];
     },
   ) {
-    return this.postService.create(createPostDto, files.presentation, files.postImages);
+    return this.postService.create(
+      createPostDto,
+      files.presentation,
+      files.postImages,
+    );
   }
 }
