@@ -63,7 +63,7 @@ export class PostController {
   )
   @ApiConsumes("multipart/form-data")
   @Post("create")
-  create(
+  public async create(
     @Body() createPostDto: CreatePostDto,
     @UploadedFiles()
     files: {
