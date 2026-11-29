@@ -4,56 +4,43 @@ import { PrismaService } from "../prisma/prisma.service";
 
 @Injectable()
 export class PostService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   public async create(
     createPostDto: CreatePostDto,
-    presentation: Express.Multer.File,
+    presentation: Express.Multer.File[],
     postImages: Express.Multer.File[],
   ) {
-    const isHidden =
-      typeof createPostDto.hidden === "boolean"
-        ? createPostDto.hidden
-        : createPostDto.hidden === "true";
-
-    const presentationFile = Array.isArray(presentation)
-      ? presentation[0]
-      : presentation;
-    const imagesList = Array.isArray(postImages) ? postImages : [];
-
     const createPost = await this.prisma.$transaction(async (tx) => {
       const post = await tx.posts.create({
         data: {
           title: createPostDto.title,
           description: createPostDto.description,
           price: Number(createPostDto.price),
-          hidden: isHidden,
+          hidden: Boolean(createPostDto.hidden),
         },
       });
 
-      const createPresentation = presentationFile
-        ? await tx.presentations.create({
-            data: {
-              presentation: presentationFile.filename,
-              weight: Number(presentationFile.size) || 0,
-              postId: post.id,
-            },
-          })
-        : null;
+      const uploadPresentation = await tx.presentations.create({
+        data: {
+          presentation: presentation[0].filename,
+          weight: Number(presentation[0].size) || 0,
+          postId: post.id,
+        },
+      })
 
-      const postImagesData = imagesList.map((file) => ({
+      const postImagesData = postImages.map((file) => ({
         image: file.filename,
         postId: post.id,
       }));
 
-      const createPostImages =
-        postImagesData.length > 0
-          ? await tx.postImages.createManyAndReturn({ data: postImagesData })
-          : [];
+      const uploadPostImages = postImagesData.length > 0
+        ? await tx.postImages.createManyAndReturn({ data: postImagesData })
+        : []
 
-      return { post, createPresentation, createPostImages };
+      return { post, uploadPresentation, uploadPostImages }
     });
 
-    return createPost;
+    return createPost
   }
 }
