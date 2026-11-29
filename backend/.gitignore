@@ -59,4 +59,4 @@ dist/
 
 /generated/prisma
 
-./uploads
+/uploads/
