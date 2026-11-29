@@ -67,7 +67,7 @@ export class PostController {
     @Body() createPostDto: CreatePostDto,
     @UploadedFiles()
     files: {
-      presentation: Express.Multer.File;
+      presentation: Express.Multer.File[];
       postImages: Express.Multer.File[];
     },
   ) {

@@ -30,7 +30,7 @@ export class CreatePostDto {
     format: "binary",
     description: "Presentation file",
   })
-  presentation: MulterFile;
+  presentation: MulterFile[];
 
   @IsNotEmpty()
   @ApiProperty({
