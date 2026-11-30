@@ -35,7 +35,6 @@ export class FileFormatValidationPipe implements PipeTransform {
     }
 
     const images = files.postImages;
-
     for (let i = 0; i < images.length; i++) {
       if (!REG_EXP_IMAGES_EXT.test(images[i].mimetype)) {
         throw new UnsupportedMediaTypeException({
@@ -45,7 +44,6 @@ export class FileFormatValidationPipe implements PipeTransform {
       }
     }
 
-    return files
-
+    return files;
   }
 }
