@@ -5,15 +5,10 @@ import {
   UnsupportedMediaTypeException,
 } from "@nestjs/common";
 import { extname } from "node:path";
-
-interface IFiles {
-  presentation: Express.Multer.File[];
-  postImages: Express.Multer.File[];
-}
-
+import { RequestFiles } from "../interfaces/request-files";
 @Injectable()
 export class FileFormatValidationPipe implements PipeTransform {
-  transform(files: IFiles) {
+  transform(files: RequestFiles) {
     if (!files.postImages || !files.presentation) {
       throw new BadRequestException({
         code: 400,
