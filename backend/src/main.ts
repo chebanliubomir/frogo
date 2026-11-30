@@ -1,28 +1,32 @@
-import 'dotenv/config';
-import { NestFactory, Reflector } from '@nestjs/core';
-import { AppModule } from './app.module';
-import { Environment } from './enum/environment.enum';
-import { configureSwagger } from './config/swagger.config';
-import cookieParser from 'cookie-parser';
-import { ClassSerializerInterceptor } from '@nestjs/common';
+import "dotenv/config";
+import { NestFactory, Reflector } from "@nestjs/core";
+import { AppModule } from "./app.module";
+import { Environment } from "./enum/environment.enum";
+import { configureSwagger } from "./config/swagger.config";
+import cookieParser from "cookie-parser";
+import { ClassSerializerInterceptor, ValidationPipe } from "@nestjs/common";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)))
+  app.setGlobalPrefix("api");
+  app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
+  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
 
   app.enableCors({
-    origin: '*',
+    origin: "*",
     credentials: true,
-    methods: ['GET', 'PUT', 'PATCH', 'POST', 'DELETE'],
-  })
+    methods: ["GET", "PUT", "PATCH", "POST", "DELETE"],
+  });
 
   app.use(cookieParser());
 
   configureSwagger(app, process.env.NODE_ENV as Environment);
 
   await app.listen(process.env.PORT ?? process.env.PORT ?? 3000);
-  console.log(`Application is running on: http://localhost:${process.env.PORT ?? 3000}/api`);
+  console.log(
+    `Application is running on: http://localhost:${process.env.PORT ?? 3000}/api`,
+  );
 }
 
-void bootstrap()
+void bootstrap();

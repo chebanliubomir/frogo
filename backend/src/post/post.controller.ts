@@ -23,10 +23,9 @@ import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
 import { RoleGuard } from "../auth/guards/role.guard";
 import { PostEntity } from "./entities/post.entity";
 import { FileFieldsInterceptor } from "@nestjs/platform-express";
-import { diskStorage } from "multer";
-import { extname } from "node:path";
-import { randomUUID } from "node:crypto";
-import { existsSync, mkdirSync } from "fs";
+import { multerOptions } from "../config/multer.config";
+import { FileFormatValidationPipe } from "./pipe/file-format-validator.pipe";
+import { metadata } from "reflect-metadata/no-conflict";
 
 @ApiTags("Posts")
 @ApiBearerAuth()
@@ -34,7 +33,7 @@ import { existsSync, mkdirSync } from "fs";
 export class PostController {
   constructor(private readonly postService: PostService) {}
 
-  @ApiOperation({ summary: "Crete post" })
+  @ApiOperation({ summary: "Create post" })
   @ApiOkResponse({ description: "Success", type: PostEntity })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Role(Roles.ADMIN)
@@ -45,27 +44,14 @@ export class PostController {
         { name: "presentation", maxCount: 1 },
         { name: "postImages", maxCount: 10 },
       ],
-      {
-        storage: diskStorage({
-          destination: (req, file, callback) => {
-            const uploadPath = "./uploads";
-            if (!existsSync(uploadPath)) {
-              mkdirSync(uploadPath, { recursive: true });
-            }
-            callback(null, uploadPath);
-          },
-          filename: (req, file, callback) => {
-            callback(null, `${randomUUID()}-${extname(file.originalname)}`);
-          },
-        }),
-      },
+      multerOptions,
     ),
   )
   @ApiConsumes("multipart/form-data")
   @Post("create")
   public async create(
     @Body() createPostDto: CreatePostDto,
-    @UploadedFiles()
+    @UploadedFiles(new FileFormatValidationPipe())
     files: {
       presentation: Express.Multer.File[];
       postImages: Express.Multer.File[];
