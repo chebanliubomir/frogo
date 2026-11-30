@@ -24,6 +24,8 @@ import { RoleGuard } from "../auth/guards/role.guard";
 import { PostEntity } from "./entities/post.entity";
 import { FileFieldsInterceptor } from "@nestjs/platform-express";
 import { multerOptions } from "../config/multer.config";
+import { FileFormatValidationPipe } from "./pipe/file-format-validator.pipe";
+import { metadata } from "reflect-metadata/no-conflict";
 
 @ApiTags("Posts")
 @ApiBearerAuth()
@@ -31,7 +33,7 @@ import { multerOptions } from "../config/multer.config";
 export class PostController {
   constructor(private readonly postService: PostService) {}
 
-  @ApiOperation({ summary: "Crete post" })
+  @ApiOperation({ summary: "Create post" })
   @ApiOkResponse({ description: "Success", type: PostEntity })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Role(Roles.ADMIN)
@@ -49,7 +51,7 @@ export class PostController {
   @Post("create")
   public async create(
     @Body() createPostDto: CreatePostDto,
-    @UploadedFiles()
+    @UploadedFiles(new FileFormatValidationPipe())
     files: {
       presentation: Express.Multer.File[];
       postImages: Express.Multer.File[];

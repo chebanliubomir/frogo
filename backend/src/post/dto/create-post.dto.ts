@@ -14,7 +14,6 @@ export class CreatePostDto {
   description: string;
 
   @IsBoolean()
-  @IsNotEmpty()
   @ApiProperty({ default: false })
   hidden: boolean;
 
