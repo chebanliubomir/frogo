@@ -36,7 +36,6 @@ export class CreatePostDto {
   @ApiProperty({ default: 0 })
   price: number;
 
-  // Оставляем только @ApiProperty для Swagger. Валидация файла переносится в контроллер!
   @ApiProperty({
     type: "string",
     format: "binary",
