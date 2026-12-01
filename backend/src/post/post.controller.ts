@@ -6,6 +6,12 @@ import {
   UseGuards,
   UseInterceptors,
   UploadedFiles,
+  Param,
+  Query,
+  ParseIntPipe,
+  Get,
+  ParseEnumPipe,
+  DefaultValuePipe,
 } from "@nestjs/common";
 import { PostService } from "./post.service";
 import { CreatePostDto } from "./dto/create-post.dto";
@@ -26,6 +32,7 @@ import { FileFieldsInterceptor } from "@nestjs/platform-express";
 import { multerOptions } from "../config/multer.config";
 import { FileFormatValidationPipe } from "./pipe/file-format-validator.pipe";
 import { FileSizeValidatorPipe } from "./pipe/file-size-validator.pipe";
+import { OrderByEnum } from "./enum/order-by.enum";
 
 @ApiTags("Posts")
 @ApiBearerAuth()
@@ -62,5 +69,17 @@ export class PostController {
       files.presentation,
       files.postImages,
     );
+  }
+
+  @ApiOperation({ summary: "Find all posts" })
+  @ApiOkResponse({ description: "Success", type: PostEntity, isArray: true })
+  @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
+  @Get("get-all")
+  public async findAll(
+    @Query("limit", new ParseIntPipe()) limit: number,
+    @Query("page", new ParseIntPipe()) page: number,
+    @Query("orderBy", new DefaultValuePipe(OrderByEnum.DESC)) orderBy: OrderByEnum,
+  ): Promise<PostEntity[]> {
+    return this.postService.findAll(limit, page, orderBy);
   }
 }

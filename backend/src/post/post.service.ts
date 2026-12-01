@@ -3,6 +3,7 @@ import { CreatePostDto } from "./dto/create-post.dto";
 import { PrismaService } from "../prisma/prisma.service";
 import { PostEntity } from "./entities/post.entity";
 import { plainToInstance } from "class-transformer";
+import { OrderByEnum } from "./enum/order-by.enum";
 
 @Injectable()
 export class PostService {
@@ -45,5 +46,18 @@ export class PostService {
     });
 
     return plainToInstance(PostEntity, createPost);
+  }
+
+  public async findAll(limit: number, page: number, orderBy: OrderByEnum): Promise<PostEntity[]> {
+    const currentPage = Math.max(1, Number(page) || 1);
+    const pageSize = Math.min(100, Math.max(1, Number(limit) || 10));
+
+    const posts = await this.prisma.posts.findMany({
+      include: { postImages: true },
+      orderBy: { createdAt: orderBy },
+      take: pageSize,
+      skip: (currentPage - 1) * pageSize,
+    });
+    return plainToInstance(PostEntity, posts);
   }
 }
