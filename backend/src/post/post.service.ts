@@ -48,7 +48,11 @@ export class PostService {
     return plainToInstance(PostEntity, createPost);
   }
 
-  public async getAll(limit: number, page: number, orderBy: OrderByEnum): Promise<PostEntity[]> {
+  public async getAll(
+    limit: number,
+    page: number,
+    orderBy: OrderByEnum,
+  ): Promise<PostEntity[]> {
     const currentPage = Math.max(1, Number(page) || 1);
     const pageSize = Math.min(100, Math.max(1, Number(limit) || 10));
 
@@ -65,18 +69,34 @@ export class PostService {
     console.log("isAdmin:", isAdmin);
     const post = await this.prisma.posts.findUnique({
       where: { id: postId },
-      include: { 
+      include: {
         postImages: true,
-        presentation: isAdmin
+        presentation: isAdmin,
       },
-      
     });
-    
-    if(!post) {
+
+    if (!post) {
       throw new BadRequestException(`Post with ID ${postId} not found`);
     }
 
-    return plainToInstance(PostEntity, post); 
-    
+    return plainToInstance(PostEntity, post);
+  }
+
+  public async remove(postId: number): Promise<PostEntity> {
+    const post = await this.prisma.posts.findUnique({
+      where: { id: postId },
+    });
+
+    if (!post) {
+      throw new BadRequestException(`Post with ID ${postId} not found`);
+    }
+
+    await this.prisma.$transaction(async (tx) => {
+      await tx.postImages.deleteMany({ where: { postId } });
+      await tx.presentations.deleteMany({ where: { postId } });
+      await tx.posts.delete({ where: { id: postId } });
+    });
+
+    return plainToInstance(PostEntity, post);
   }
 }

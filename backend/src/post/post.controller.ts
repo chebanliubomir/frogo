@@ -98,4 +98,16 @@ export class PostController {
 
     return await this.postService.getOne(postId, isAdmin);
   }
+
+  @ApiOperation({ summary: "Remove one post" })
+  @ApiOkResponse({ description: "Success", type: PostEntity })
+  @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
+  @Role(Roles.ADMIN)
+  @UseGuards(JwtAuthGuard, RoleGuard)
+  @Get("remove/:postId")
+  public async remove(
+    @Param("postId", new ParseIntPipe()) postId: number,
+  ): Promise<PostEntity> {
+    return await this.postService.remove(postId);
+  }
 }
