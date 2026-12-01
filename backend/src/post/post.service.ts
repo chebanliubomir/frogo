@@ -1,4 +1,4 @@
-import { Injectable } from "@nestjs/common";
+import { BadRequestException, Injectable } from "@nestjs/common";
 import { CreatePostDto } from "./dto/create-post.dto";
 import { PrismaService } from "../prisma/prisma.service";
 import { PostEntity } from "./entities/post.entity";
@@ -59,5 +59,24 @@ export class PostService {
       skip: (currentPage - 1) * pageSize,
     });
     return plainToInstance(PostEntity, posts);
+  }
+
+  public async getOne(postId: number, isAdmin: boolean): Promise<PostEntity> {
+    console.log("isAdmin:", isAdmin);
+    const post = await this.prisma.posts.findUnique({
+      where: { id: postId },
+      include: { 
+        postImages: true,
+        presentation: isAdmin
+      },
+      
+    });
+    
+    if(!post) {
+      throw new BadRequestException(`Post with ID ${postId} not found`);
+    }
+
+    return plainToInstance(PostEntity, post); 
+    
   }
 }
