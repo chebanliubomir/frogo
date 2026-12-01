@@ -1,10 +1,26 @@
-import { Injectable } from '@nestjs/common';
-import { CreateCommentDto } from './dto/create-comment.dto';
-import { UpdateCommentDto } from './dto/update-comment.dto';
+import { Injectable } from "@nestjs/common";
+import { CreateCommentDto } from "./dto/create-comment.dto";
+import { PrismaService } from "../prisma/prisma.service";
+import { CommentEntity } from "./entities/comment.entity";
+import { plainToInstance } from "class-transformer";
 
 @Injectable()
 export class CommentService {
-  create(createCommentDto: CreateCommentDto) {
-    return 'This action adds a new comment';
+  constructor(private readonly prisma: PrismaService) {}
+
+  public async create({
+    userId,
+    postId,
+    comment,
+  }: CreateCommentDto): Promise<CommentEntity> {
+    const createdComment = await this.prisma.comments.create({
+      data: {
+        userId,
+        postId,
+        comment,
+      },
+    });
+
+    return plainToInstance(CommentEntity, createdComment);
   }
 }
