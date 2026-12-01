@@ -82,6 +82,58 @@ export class PostService {
     return plainToInstance(PostEntity, post);
   }
 
+  public async update(
+    postId: number,
+    updatePostDto: CreatePostDto,
+    presentation: Express.Multer.File[],
+    postImages: Express.Multer.File[],
+  ): Promise<PostEntity> {
+    const post = await this.prisma.posts.findUnique({
+      where: { id: postId },
+    });
+
+    if (!post) {
+      throw new BadRequestException(`Post with ID ${postId} not found`);
+    }
+
+    const updatedPost = await this.prisma.$transaction(async (tx) => {
+      const updatedPost = await tx.posts.update({
+        where: { id: postId },
+        data: {
+          title: updatePostDto.title,
+          description: updatePostDto.description,
+          price: Number(updatePostDto.price),
+          hidden: Boolean(updatePostDto.hidden),
+        },
+      });
+
+      if (presentation.length > 0) {
+        await tx.presentations.deleteMany({ where: { postId } });
+        await tx.presentations.create({
+          data: {
+            presentation: presentation[0].filename,
+            weight: Number(presentation[0].size) || 0,
+            postId: postId,
+          },
+        });
+      }
+
+      if (postImages.length > 0) {
+        await tx.postImages.deleteMany({ where: { postId } });
+        const postImagesData = postImages.map((file) => ({
+          image: file.filename,
+          postId: postId,
+        }));
+        await tx.postImages.createMany({ data: postImagesData });
+      }
+
+      return updatedPost;
+    });
+
+    return plainToInstance(PostEntity, updatedPost);
+  }
+
+
   public async remove(postId: number): Promise<PostEntity> {
     const post = await this.prisma.posts.findUnique({
       where: { id: postId },

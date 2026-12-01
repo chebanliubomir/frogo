@@ -12,6 +12,7 @@ import {
   Get,
   DefaultValuePipe,
   Req,
+  Patch,
 } from "@nestjs/common";
 import { PostService } from "./post.service";
 import { CreatePostDto } from "./dto/create-post.dto";
@@ -34,6 +35,7 @@ import { FileFormatValidationPipe } from "./pipe/file-format-validator.pipe";
 import { FileSizeValidatorPipe } from "./pipe/file-size-validator.pipe";
 import { OrderByEnum } from "./enum/order-by.enum";
 import type { RequestUser } from "../auth/interfaces/request-user.interface";
+import { UpdatePostDto } from "./dto/update-post.dto";
 
 @ApiTags("Posts")
 @ApiBearerAuth()
@@ -97,6 +99,39 @@ export class PostController {
     const isAdmin = request.user?.role === Roles.ADMIN;
 
     return await this.postService.getOne(postId, isAdmin);
+  }
+
+  @ApiOperation({ summary: "Update post" })
+  @ApiOkResponse({ description: "Success", type: PostEntity })
+  @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
+  @Role(Roles.ADMIN)
+  @UseGuards(JwtAuthGuard, RoleGuard)
+  @UseInterceptors(
+    FileFieldsInterceptor(
+      [
+        { name: "presentation", maxCount: 1 },
+        { name: "postImages", maxCount: 10 },
+      ],
+      multerOptions,
+    ),
+  )
+  @ApiConsumes("multipart/form-data")
+  @Patch("update/:postId")
+  public async update(
+    @Param("postId", new ParseIntPipe()) postId: number,
+    @Body() updatePostDto: UpdatePostDto,
+    @UploadedFiles(new FileFormatValidationPipe(), new FileSizeValidatorPipe())
+    files: {
+      presentation: Express.Multer.File[];
+      postImages: Express.Multer.File[];
+    },
+  ): Promise<PostEntity> {
+    return await this.postService.update(
+      postId,
+      updatePostDto,
+      files.presentation,
+      files.postImages,
+    );
   }
 
   @ApiOperation({ summary: "Remove one post" })
