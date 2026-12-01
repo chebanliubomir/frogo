@@ -48,7 +48,7 @@ export class PostService {
     return plainToInstance(PostEntity, createPost);
   }
 
-  public async findAll(limit: number, page: number, orderBy: OrderByEnum): Promise<PostEntity[]> {
+  public async getAll(limit: number, page: number, orderBy: OrderByEnum): Promise<PostEntity[]> {
     const currentPage = Math.max(1, Number(page) || 1);
     const pageSize = Math.min(100, Math.max(1, Number(limit) || 10));
 

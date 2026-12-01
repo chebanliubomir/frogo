@@ -71,15 +71,15 @@ export class PostController {
     );
   }
 
-  @ApiOperation({ summary: "Find all posts" })
+  @ApiOperation({ summary: "Get all posts" })
   @ApiOkResponse({ description: "Success", type: PostEntity, isArray: true })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Get("get-all")
-  public async findAll(
+  public async getAll(
     @Query("limit", new ParseIntPipe()) limit: number,
     @Query("page", new ParseIntPipe()) page: number,
     @Query("orderBy", new DefaultValuePipe(OrderByEnum.DESC)) orderBy: OrderByEnum,
   ): Promise<PostEntity[]> {
-    return this.postService.findAll(limit, page, orderBy);
+    return this.postService.getAll(limit, page, orderBy);
   }
 }
