@@ -25,7 +25,7 @@ import { PostEntity } from "./entities/post.entity";
 import { FileFieldsInterceptor } from "@nestjs/platform-express";
 import { multerOptions } from "../config/multer.config";
 import { FileFormatValidationPipe } from "./pipe/file-format-validator.pipe";
-import { metadata } from "reflect-metadata/no-conflict";
+import { FileSizeValidatorPipe } from "./pipe/file-size-validator.pipe";
 
 @ApiTags("Posts")
 @ApiBearerAuth()
@@ -51,7 +51,7 @@ export class PostController {
   @Post("create")
   public async create(
     @Body() createPostDto: CreatePostDto,
-    @UploadedFiles(new FileFormatValidationPipe())
+    @UploadedFiles(new FileFormatValidationPipe(), new FileSizeValidatorPipe())
     files: {
       presentation: Express.Multer.File[];
       postImages: Express.Multer.File[];
