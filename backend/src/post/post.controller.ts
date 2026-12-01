@@ -6,6 +6,12 @@ import {
   UseGuards,
   UseInterceptors,
   UploadedFiles,
+  Param,
+  Query,
+  ParseIntPipe,
+  Get,
+  DefaultValuePipe,
+  Req,
 } from "@nestjs/common";
 import { PostService } from "./post.service";
 import { CreatePostDto } from "./dto/create-post.dto";
@@ -25,7 +31,9 @@ import { PostEntity } from "./entities/post.entity";
 import { FileFieldsInterceptor } from "@nestjs/platform-express";
 import { multerOptions } from "../config/multer.config";
 import { FileFormatValidationPipe } from "./pipe/file-format-validator.pipe";
-import { metadata } from "reflect-metadata/no-conflict";
+import { FileSizeValidatorPipe } from "./pipe/file-size-validator.pipe";
+import { OrderByEnum } from "./enum/order-by.enum";
+import type { RequestUser } from "../auth/interfaces/request-user.interface";
 
 @ApiTags("Posts")
 @ApiBearerAuth()
@@ -51,7 +59,7 @@ export class PostController {
   @Post("create")
   public async create(
     @Body() createPostDto: CreatePostDto,
-    @UploadedFiles(new FileFormatValidationPipe())
+    @UploadedFiles(new FileFormatValidationPipe(), new FileSizeValidatorPipe())
     files: {
       presentation: Express.Multer.File[];
       postImages: Express.Multer.File[];
@@ -62,5 +70,32 @@ export class PostController {
       files.presentation,
       files.postImages,
     );
+  }
+
+  @ApiOperation({ summary: "Get all posts" })
+  @ApiOkResponse({ description: "Success", type: PostEntity, isArray: true })
+  @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
+  @Get("get-all")
+  public async getAll(
+    @Query("limit", new ParseIntPipe()) limit: number,
+    @Query("page", new ParseIntPipe()) page: number,
+    @Query("orderBy", new DefaultValuePipe(OrderByEnum.DESC))
+    orderBy: OrderByEnum,
+  ): Promise<PostEntity[]> {
+    return this.postService.getAll(limit, page, orderBy);
+  }
+
+  @ApiOperation({ summary: "Get one post" })
+  @ApiOkResponse({ description: "Success", type: PostEntity })
+  @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
+  @UseGuards(JwtAuthGuard)
+  @Get("get-one/:postId")
+  public async getOne(
+    @Param("postId", new ParseIntPipe()) postId: number,
+    @Req() request: RequestUser,
+  ): Promise<PostEntity> {
+    const isAdmin = request.user?.role === Roles.ADMIN;
+
+    return await this.postService.getOne(postId, isAdmin);
   }
 }
