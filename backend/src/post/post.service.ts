@@ -1,16 +1,18 @@
 import { Injectable } from "@nestjs/common";
 import { CreatePostDto } from "./dto/create-post.dto";
 import { PrismaService } from "../prisma/prisma.service";
+import { PostEntity } from "./entities/post.entity";
+import { plainToInstance } from "class-transformer";
 
 @Injectable()
 export class PostService {
-  constructor(private readonly prisma: PrismaService) { }
+  constructor(private readonly prisma: PrismaService) {}
 
   public async create(
     createPostDto: CreatePostDto,
     presentation: Express.Multer.File[],
     postImages: Express.Multer.File[],
-  ) {
+  ): Promise<PostEntity> {
     const createPost = await this.prisma.$transaction(async (tx) => {
       const post = await tx.posts.create({
         data: {
@@ -27,20 +29,21 @@ export class PostService {
           weight: Number(presentation[0].size) || 0,
           postId: post.id,
         },
-      })
+      });
 
       const postImagesData = postImages.map((file) => ({
         image: file.filename,
         postId: post.id,
       }));
 
-      const uploadPostImages = postImagesData.length > 0
-        ? await tx.postImages.createManyAndReturn({ data: postImagesData })
-        : []
+      const uploadPostImages =
+        postImagesData.length > 0
+          ? await tx.postImages.createManyAndReturn({ data: postImagesData })
+          : [];
 
-      return { post, uploadPresentation, uploadPostImages }
+      return { post, uploadPresentation, uploadPostImages };
     });
 
-    return createPost
+    return plainToInstance(PostEntity, createPost);
   }
 }
