@@ -1,19 +1,16 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsNotEmpty, IsNumber, IsString } from "class-validator";
+import { IsNotEmpty, IsNumber, IsString, Max, MinLength } from "class-validator";
 
 export class CreateCommentDto {
   @IsNumber()
   @IsNotEmpty()
-  @ApiProperty({ default: "User ID" })
-  userId: number;
-
-  @IsNumber()
-  @IsNotEmpty()
-  @ApiProperty({ default: "Post ID" })
+  @ApiProperty({ default: 57 })
   postId: number;
 
   @IsString()
   @IsNotEmpty()
+  @MinLength(1)
+  @Max(500)
   @ApiProperty({ default: "Comment for post" })
   comment: string;
 }

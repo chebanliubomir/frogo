@@ -8,11 +8,10 @@ import { plainToInstance } from "class-transformer";
 export class CommentService {
   constructor(private readonly prisma: PrismaService) {}
 
-  public async create({
-    userId,
-    postId,
-    comment,
-  }: CreateCommentDto): Promise<CommentEntity> {
+  public async create(userId: number, { postId, comment }: CreateCommentDto): Promise<CommentEntity> {
+
+    console.log({ userId, postId, comment });
+
     const createdComment = await this.prisma.comments.create({
       data: {
         userId,

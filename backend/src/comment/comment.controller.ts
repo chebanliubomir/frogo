@@ -1,9 +1,23 @@
-import { Controller, Post, Body, Get, HttpStatus, UseGuards } from "@nestjs/common";
+import {
+  Controller,
+  Post,
+  Body,
+  Get,
+  HttpStatus,
+  UseGuards,
+} from "@nestjs/common";
 import { CommentService } from "./comment.service";
 import { CreateCommentDto } from "./dto/create-comment.dto";
-import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiResponse, ApiTags } from "@nestjs/swagger";
+import {
+  ApiBearerAuth,
+  ApiOkResponse,
+  ApiOperation,
+  ApiResponse,
+  ApiTags,
+} from "@nestjs/swagger";
 import { CommentEntity } from "./entities/comment.entity";
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
+import { UserId } from "../user/decorators/user-id.decorator";
 
 @ApiTags("comment")
 @ApiBearerAuth()
@@ -16,7 +30,10 @@ export class CommentController {
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @UseGuards(JwtAuthGuard)
   @Post("create")
-  create(@Body() createCommentDto: CreateCommentDto): Promise<CommentEntity> {
-    return this.commentService.create(createCommentDto);
+  create(
+    @UserId() userId: number,
+    @Body() createCommentDto: CreateCommentDto,
+  ): Promise<CommentEntity> {
+    return this.commentService.create(userId, createCommentDto);
   }
 }
