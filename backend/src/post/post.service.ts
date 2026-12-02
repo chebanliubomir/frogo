@@ -57,7 +57,12 @@ export class PostService {
     const pageSize = Math.min(100, Math.max(1, Number(limit) || 10));
 
     const posts = await this.prisma.posts.findMany({
-      include: { postImages: true },
+      include: {
+        postImages: true,
+        _count: {
+          select: { comments: true },
+        },
+      },
       orderBy: { createdAt: orderBy },
       take: pageSize,
       skip: (currentPage - 1) * pageSize,
@@ -72,6 +77,7 @@ export class PostService {
       include: {
         postImages: true,
         presentation: isAdmin,
+        comments: true,
       },
     });
 
@@ -133,7 +139,6 @@ export class PostService {
     return plainToInstance(PostEntity, updatedPost);
   }
 
-
   public async remove(postId: number): Promise<PostEntity> {
     const post = await this.prisma.posts.findUnique({
       where: { id: postId },
@@ -146,6 +151,7 @@ export class PostService {
     await this.prisma.$transaction(async (tx) => {
       await tx.postImages.deleteMany({ where: { postId } });
       await tx.presentations.deleteMany({ where: { postId } });
+      await tx.comments.deleteMany({ where: { postId } });
       await tx.posts.delete({ where: { id: postId } });
     });
 

@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   HttpStatus,
   Post,
   Query,
@@ -55,7 +56,7 @@ export class AuthController {
 
   @ApiOperation({ summary: "Activate user account" })
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
-  @Post("activate/:link")
+  @Get("activate/:link")
   public async activatedUserAccount(
     @Query("link") link: string,
   ): Promise<void> {

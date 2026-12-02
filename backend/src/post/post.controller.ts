@@ -13,6 +13,7 @@ import {
   DefaultValuePipe,
   Req,
   Patch,
+  Delete,
 } from "@nestjs/common";
 import { PostService } from "./post.service";
 import { CreatePostDto } from "./dto/create-post.dto";
@@ -139,7 +140,7 @@ export class PostController {
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Role(Roles.ADMIN)
   @UseGuards(JwtAuthGuard, RoleGuard)
-  @Get("remove/:postId")
+  @Delete("remove/:postId")
   public async remove(
     @Param("postId", new ParseIntPipe()) postId: number,
   ): Promise<PostEntity> {
