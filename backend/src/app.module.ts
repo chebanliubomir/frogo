@@ -6,6 +6,7 @@ import { AuthModule } from "./auth/auth.module";
 import { MailerModule } from "./mail/mailer.module";
 import { PostModule } from './post/post.module';
 import { CommentModule } from './comment/comment.module';
+import { BasketModule } from './basket/basket.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { CommentModule } from './comment/comment.module';
     MailerModule,
     PostModule,
     CommentModule,
+    BasketModule,
   ],
   providers: [],
 })
