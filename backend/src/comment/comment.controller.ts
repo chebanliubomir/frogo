@@ -5,6 +5,7 @@ import {
   Get,
   HttpStatus,
   UseGuards,
+  Delete,
 } from "@nestjs/common";
 import { CommentService } from "./comment.service";
 import { CreateCommentDto } from "./dto/create-comment.dto";
@@ -18,6 +19,9 @@ import {
 import { CommentEntity } from "./entities/comment.entity";
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
 import { UserId } from "../user/decorators/user-id.decorator";
+import { Roles } from "../generated/prisma/browser";
+import { RoleGuard } from "../auth/guards/role.guard";
+import { Role } from "../auth/decorators/roles.decorator";
 
 @ApiTags("comment")
 @ApiBearerAuth()
@@ -35,5 +39,15 @@ export class CommentController {
     @Body() createCommentDto: CreateCommentDto,
   ): Promise<CommentEntity> {
     return this.commentService.create(userId, createCommentDto);
+  }
+
+  @ApiOperation({ summary: "Remove a comment" })
+  @ApiOkResponse({ description: "Success", type: CommentEntity })
+  @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
+  @Role(Roles.ADMIN)
+  @UseGuards(JwtAuthGuard, RoleGuard)
+  @Delete("remove")
+  remove(@UserId() userId: number, @Body() commentId: number): Promise<void> {
+    return this.commentService.remove(commentId, userId);
   }
 }
