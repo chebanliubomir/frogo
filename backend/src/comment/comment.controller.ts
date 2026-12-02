@@ -6,6 +6,8 @@ import {
   HttpStatus,
   UseGuards,
   Delete,
+  ParseIntPipe,
+  Param,
 } from "@nestjs/common";
 import { CommentService } from "./comment.service";
 import { CreateCommentDto } from "./dto/create-comment.dto";
@@ -34,7 +36,7 @@ export class CommentController {
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @UseGuards(JwtAuthGuard)
   @Post("create")
-  create(
+  public async create(
     @UserId() userId: number,
     @Body() createCommentDto: CreateCommentDto,
   ): Promise<CommentEntity> {
@@ -46,8 +48,8 @@ export class CommentController {
   @ApiResponse({ status: HttpStatus.BAD_REQUEST, description: "Bad Request" })
   @Role(Roles.ADMIN)
   @UseGuards(JwtAuthGuard, RoleGuard)
-  @Delete("remove")
-  remove(@UserId() userId: number, @Body() commentId: number): Promise<void> {
-    return this.commentService.remove(commentId, userId);
+  @Delete("remove/:id")
+  public async remove(@Param("id", new ParseIntPipe()) commentId: number): Promise<void> {
+    return this.commentService.remove(commentId);
   }
 }

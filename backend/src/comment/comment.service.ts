@@ -27,7 +27,7 @@ export class CommentService {
     return plainToInstance(CommentEntity, createdComment);
   }
 
-  public async remove(commentId: number, userId: number): Promise<void> {
+  public async remove(commentId: number): Promise<void> {
     const comment = await this.prisma.comments.findUnique({
       where: { id: commentId },
     });
