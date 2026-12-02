@@ -1,17 +1,47 @@
-import { Injectable } from '@nestjs/common';
-import { CreateBasketDto } from './dto/create-basket.dto';
+import { BadRequestException, Injectable } from "@nestjs/common";
+import { CreateBasketDto } from "./dto/create-basket.dto";
+import { PrismaService } from "../prisma/prisma.service";
 
 @Injectable()
 export class BasketService {
-  addBasket(createBasketDto: CreateBasketDto) {
-    return 'This action adds a new basket';
+  constructor(private readonly prisma: PrismaService) {}
+
+  public async addBasket(userId: number, createBasketDto: CreateBasketDto) {
+    const createdBasket = await this.prisma.baskets.create({
+      data: {
+        userId,
+      },
+    });
+    
+    const createdBasketPost = await this.prisma.basketPosts.create({
+      data: {
+        basketId: createdBasket.id,
+        postId: createBasketDto.postId,
+      },
+    });
+    return { basket: createdBasket, basketPost: createdBasketPost };
   }
 
-  findAll() {
-    return `This action returns all basket`;
+  public async findAll(userId: number) {
+    const baskets = await this.prisma.baskets.findMany({
+      where: { userId },
+      include: { basketPosts: true },
+    });
+    return baskets;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} basket`;
+  //TODO: fix vulnerability
+  public async remove(userId: number, basketId: number) {
+    const basket = await this.prisma.baskets.findUnique({
+      where: { id: basketId },
+    });
+
+    if (!basket) {
+      throw new BadRequestException(`Basket with ID ${basketId} not found`);
+    }
+
+    await this.prisma.baskets.delete({
+      where: { id: basketId },
+    });
   }
 }
