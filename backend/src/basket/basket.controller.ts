@@ -52,8 +52,9 @@ export class BasketController {
   @Delete("remove/:id")
   public async remove(
     @UserId() userId: number,
+    @Body("postId", new ParseIntPipe()) postId: number,
     @Param("id", new ParseIntPipe()) basketId: number,
   ) {
-    return this.basketService.remove(userId, basketId);
+    return this.basketService.remove(userId, basketId, postId);
   }
 }

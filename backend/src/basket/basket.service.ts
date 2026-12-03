@@ -12,7 +12,7 @@ export class BasketService {
         userId,
       },
     });
-    
+
     const createdBasketPost = await this.prisma.basketPosts.create({
       data: {
         basketId: createdBasket.id,
@@ -30,8 +30,7 @@ export class BasketService {
     return baskets;
   }
 
-  //TODO: fix vulnerability
-  public async remove(userId: number, basketId: number) {
+  public async remove(userId: number, basketId: number, postId: number) {
     const basket = await this.prisma.baskets.findUnique({
       where: { id: basketId },
     });
@@ -40,8 +39,18 @@ export class BasketService {
       throw new BadRequestException(`Basket with ID ${basketId} not found`);
     }
 
-    await this.prisma.baskets.delete({
-      where: { id: basketId },
+    const basketPost = await this.prisma.basketPosts.findFirst({
+      where: { basketId, userId },
+    });
+
+    if (!basketPost) {
+      throw new BadRequestException(
+        `Basket post with ID ${basketId} not found`,
+      );
+    }
+
+    await this.prisma.basketPosts.delete({
+      where: { basketId, postId },
     });
   }
 }
