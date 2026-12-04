@@ -54,7 +54,6 @@ export const ModelName = {
   Users: 'Users',
   Tokens: 'Tokens',
   Baskets: 'Baskets',
-  BasketPosts: 'BasketPosts',
   Posts: 'Posts',
   PostImages: 'PostImages',
   Presentations: 'Presentations',
@@ -108,21 +107,11 @@ export type TokensScalarFieldEnum = (typeof TokensScalarFieldEnum)[keyof typeof 
 
 export const BasketsScalarFieldEnum = {
   id: 'id',
-  userId: 'userId'
+  userId: 'userId',
+  postId: 'postId'
 } as const
 
 export type BasketsScalarFieldEnum = (typeof BasketsScalarFieldEnum)[keyof typeof BasketsScalarFieldEnum]
-
-
-export const BasketPostsScalarFieldEnum = {
-  id: 'id',
-  postId: 'postId',
-  basketId: 'basketId',
-  updatedAt: 'updatedAt',
-  createdAt: 'createdAt'
-} as const
-
-export type BasketPostsScalarFieldEnum = (typeof BasketPostsScalarFieldEnum)[keyof typeof BasketPostsScalarFieldEnum]
 
 
 export const PostsScalarFieldEnum = {

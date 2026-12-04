@@ -16,6 +16,16 @@ export class CommentService {
     userId: number,
     { postId, comment }: CreateCommentDto,
   ): Promise<CommentEntity> {
+    const findPost = await this.prisma.posts.findUnique({
+      where: {
+        id: postId,
+      },
+    })
+
+    if (!findPost) {
+      throw new BadRequestException("Post not found");
+    }
+
     const createdComment = await this.prisma.comments.create({
       data: {
         userId,
@@ -27,16 +37,23 @@ export class CommentService {
     return plainToInstance(CommentEntity, createdComment);
   }
 
-  public async remove(commentId: number): Promise<void> {
-    const comment = await this.prisma.comments.findUnique({
+  public async remove(userId: number, commentId: number): Promise<CommentEntity> {
+
+    const findComment = await this.prisma.comments.findUnique({
       where: { id: commentId },
     });
-
-    if (!comment) {
+    
+    if (!findComment) {
       throw new BadRequestException(`Comment with ID ${commentId} not found`);
     }
 
-    await this.prisma.comments.delete({
+    if (findComment.userId !== userId) {
+      throw new ForbiddenException(
+        "You are not authorized to delete this comment",
+      );
+    }
+
+    return await this.prisma.comments.delete({
       where: { id: commentId },
     });
   }

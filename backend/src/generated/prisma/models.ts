@@ -11,7 +11,6 @@
 export type * from './models/Users.js'
 export type * from './models/Tokens.js'
 export type * from './models/Baskets.js'
-export type * from './models/BasketPosts.js'
 export type * from './models/Posts.js'
 export type * from './models/PostImages.js'
 export type * from './models/Presentations.js'

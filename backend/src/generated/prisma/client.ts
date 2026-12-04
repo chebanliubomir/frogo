@@ -55,11 +55,6 @@ export type Tokens = Prisma.TokensModel
  */
 export type Baskets = Prisma.BasketsModel
 /**
- * Model BasketPosts
- * 
- */
-export type BasketPosts = Prisma.BasketPostsModel
-/**
  * Model Posts
  * 
  */

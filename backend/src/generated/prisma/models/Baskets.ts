@@ -29,26 +29,31 @@ export type AggregateBaskets = {
 export type BasketsAvgAggregateOutputType = {
   id: number | null
   userId: number | null
+  postId: number | null
 }
 
 export type BasketsSumAggregateOutputType = {
   id: number | null
   userId: number | null
+  postId: number | null
 }
 
 export type BasketsMinAggregateOutputType = {
   id: number | null
   userId: number | null
+  postId: number | null
 }
 
 export type BasketsMaxAggregateOutputType = {
   id: number | null
   userId: number | null
+  postId: number | null
 }
 
 export type BasketsCountAggregateOutputType = {
   id: number
   userId: number
+  postId: number
   _all: number
 }
 
@@ -56,26 +61,31 @@ export type BasketsCountAggregateOutputType = {
 export type BasketsAvgAggregateInputType = {
   id?: true
   userId?: true
+  postId?: true
 }
 
 export type BasketsSumAggregateInputType = {
   id?: true
   userId?: true
+  postId?: true
 }
 
 export type BasketsMinAggregateInputType = {
   id?: true
   userId?: true
+  postId?: true
 }
 
 export type BasketsMaxAggregateInputType = {
   id?: true
   userId?: true
+  postId?: true
 }
 
 export type BasketsCountAggregateInputType = {
   id?: true
   userId?: true
+  postId?: true
   _all?: true
 }
 
@@ -168,6 +178,7 @@ export type BasketsGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type BasketsGroupByOutputType = {
   id: number
   userId: number
+  postId: number
   _count: BasketsCountAggregateOutputType | null
   _avg: BasketsAvgAggregateOutputType | null
   _sum: BasketsSumAggregateOutputType | null
@@ -196,30 +207,34 @@ export type BasketsWhereInput = {
   NOT?: Prisma.BasketsWhereInput | Prisma.BasketsWhereInput[]
   id?: Prisma.IntFilter<"Baskets"> | number
   userId?: Prisma.IntFilter<"Baskets"> | number
+  postId?: Prisma.IntFilter<"Baskets"> | number
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
-  basketPosts?: Prisma.BasketPostsListRelationFilter
+  post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
 }
 
 export type BasketsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  postId?: Prisma.SortOrder
   user?: Prisma.UsersOrderByWithRelationInput
-  basketPosts?: Prisma.BasketPostsOrderByRelationAggregateInput
+  post?: Prisma.PostsOrderByWithRelationInput
 }
 
 export type BasketsWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   userId?: number
+  postId?: number
   AND?: Prisma.BasketsWhereInput | Prisma.BasketsWhereInput[]
   OR?: Prisma.BasketsWhereInput[]
   NOT?: Prisma.BasketsWhereInput | Prisma.BasketsWhereInput[]
   user?: Prisma.XOR<Prisma.UsersScalarRelationFilter, Prisma.UsersWhereInput>
-  basketPosts?: Prisma.BasketPostsListRelationFilter
-}, "id" | "userId">
+  post?: Prisma.XOR<Prisma.PostsScalarRelationFilter, Prisma.PostsWhereInput>
+}, "id" | "userId" | "postId">
 
 export type BasketsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  postId?: Prisma.SortOrder
   _count?: Prisma.BasketsCountOrderByAggregateInput
   _avg?: Prisma.BasketsAvgOrderByAggregateInput
   _max?: Prisma.BasketsMaxOrderByAggregateInput
@@ -233,33 +248,35 @@ export type BasketsScalarWhereWithAggregatesInput = {
   NOT?: Prisma.BasketsScalarWhereWithAggregatesInput | Prisma.BasketsScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Baskets"> | number
   userId?: Prisma.IntWithAggregatesFilter<"Baskets"> | number
+  postId?: Prisma.IntWithAggregatesFilter<"Baskets"> | number
 }
 
 export type BasketsCreateInput = {
   user: Prisma.UsersCreateNestedOneWithoutBasketInput
-  basketPosts?: Prisma.BasketPostsCreateNestedManyWithoutBasketInput
+  post: Prisma.PostsCreateNestedOneWithoutBasketsInput
 }
 
 export type BasketsUncheckedCreateInput = {
   id?: number
   userId: number
-  basketPosts?: Prisma.BasketPostsUncheckedCreateNestedManyWithoutBasketInput
+  postId: number
 }
 
 export type BasketsUpdateInput = {
   user?: Prisma.UsersUpdateOneRequiredWithoutBasketNestedInput
-  basketPosts?: Prisma.BasketPostsUpdateManyWithoutBasketNestedInput
+  post?: Prisma.PostsUpdateOneRequiredWithoutBasketsNestedInput
 }
 
 export type BasketsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  basketPosts?: Prisma.BasketPostsUncheckedUpdateManyWithoutBasketNestedInput
+  postId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type BasketsCreateManyInput = {
   id?: number
   userId: number
+  postId: number
 }
 
 export type BasketsUpdateManyMutationInput = {
@@ -269,6 +286,7 @@ export type BasketsUpdateManyMutationInput = {
 export type BasketsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
+  postId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type BasketsNullableScalarRelationFilter = {
@@ -279,31 +297,41 @@ export type BasketsNullableScalarRelationFilter = {
 export type BasketsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  postId?: Prisma.SortOrder
 }
 
 export type BasketsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  postId?: Prisma.SortOrder
 }
 
 export type BasketsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  postId?: Prisma.SortOrder
 }
 
 export type BasketsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  postId?: Prisma.SortOrder
 }
 
 export type BasketsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  postId?: Prisma.SortOrder
 }
 
-export type BasketsScalarRelationFilter = {
-  is?: Prisma.BasketsWhereInput
-  isNot?: Prisma.BasketsWhereInput
+export type BasketsListRelationFilter = {
+  every?: Prisma.BasketsWhereInput
+  some?: Prisma.BasketsWhereInput
+  none?: Prisma.BasketsWhereInput
+}
+
+export type BasketsOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type BasketsCreateNestedOneWithoutUserInput = {
@@ -338,27 +366,55 @@ export type BasketsUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BasketsUpdateToOneWithWhereWithoutUserInput, Prisma.BasketsUpdateWithoutUserInput>, Prisma.BasketsUncheckedUpdateWithoutUserInput>
 }
 
-export type BasketsCreateNestedOneWithoutBasketPostsInput = {
-  create?: Prisma.XOR<Prisma.BasketsCreateWithoutBasketPostsInput, Prisma.BasketsUncheckedCreateWithoutBasketPostsInput>
-  connectOrCreate?: Prisma.BasketsCreateOrConnectWithoutBasketPostsInput
-  connect?: Prisma.BasketsWhereUniqueInput
+export type BasketsCreateNestedManyWithoutPostInput = {
+  create?: Prisma.XOR<Prisma.BasketsCreateWithoutPostInput, Prisma.BasketsUncheckedCreateWithoutPostInput> | Prisma.BasketsCreateWithoutPostInput[] | Prisma.BasketsUncheckedCreateWithoutPostInput[]
+  connectOrCreate?: Prisma.BasketsCreateOrConnectWithoutPostInput | Prisma.BasketsCreateOrConnectWithoutPostInput[]
+  createMany?: Prisma.BasketsCreateManyPostInputEnvelope
+  connect?: Prisma.BasketsWhereUniqueInput | Prisma.BasketsWhereUniqueInput[]
 }
 
-export type BasketsUpdateOneRequiredWithoutBasketPostsNestedInput = {
-  create?: Prisma.XOR<Prisma.BasketsCreateWithoutBasketPostsInput, Prisma.BasketsUncheckedCreateWithoutBasketPostsInput>
-  connectOrCreate?: Prisma.BasketsCreateOrConnectWithoutBasketPostsInput
-  upsert?: Prisma.BasketsUpsertWithoutBasketPostsInput
-  connect?: Prisma.BasketsWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.BasketsUpdateToOneWithWhereWithoutBasketPostsInput, Prisma.BasketsUpdateWithoutBasketPostsInput>, Prisma.BasketsUncheckedUpdateWithoutBasketPostsInput>
+export type BasketsUncheckedCreateNestedManyWithoutPostInput = {
+  create?: Prisma.XOR<Prisma.BasketsCreateWithoutPostInput, Prisma.BasketsUncheckedCreateWithoutPostInput> | Prisma.BasketsCreateWithoutPostInput[] | Prisma.BasketsUncheckedCreateWithoutPostInput[]
+  connectOrCreate?: Prisma.BasketsCreateOrConnectWithoutPostInput | Prisma.BasketsCreateOrConnectWithoutPostInput[]
+  createMany?: Prisma.BasketsCreateManyPostInputEnvelope
+  connect?: Prisma.BasketsWhereUniqueInput | Prisma.BasketsWhereUniqueInput[]
+}
+
+export type BasketsUpdateManyWithoutPostNestedInput = {
+  create?: Prisma.XOR<Prisma.BasketsCreateWithoutPostInput, Prisma.BasketsUncheckedCreateWithoutPostInput> | Prisma.BasketsCreateWithoutPostInput[] | Prisma.BasketsUncheckedCreateWithoutPostInput[]
+  connectOrCreate?: Prisma.BasketsCreateOrConnectWithoutPostInput | Prisma.BasketsCreateOrConnectWithoutPostInput[]
+  upsert?: Prisma.BasketsUpsertWithWhereUniqueWithoutPostInput | Prisma.BasketsUpsertWithWhereUniqueWithoutPostInput[]
+  createMany?: Prisma.BasketsCreateManyPostInputEnvelope
+  set?: Prisma.BasketsWhereUniqueInput | Prisma.BasketsWhereUniqueInput[]
+  disconnect?: Prisma.BasketsWhereUniqueInput | Prisma.BasketsWhereUniqueInput[]
+  delete?: Prisma.BasketsWhereUniqueInput | Prisma.BasketsWhereUniqueInput[]
+  connect?: Prisma.BasketsWhereUniqueInput | Prisma.BasketsWhereUniqueInput[]
+  update?: Prisma.BasketsUpdateWithWhereUniqueWithoutPostInput | Prisma.BasketsUpdateWithWhereUniqueWithoutPostInput[]
+  updateMany?: Prisma.BasketsUpdateManyWithWhereWithoutPostInput | Prisma.BasketsUpdateManyWithWhereWithoutPostInput[]
+  deleteMany?: Prisma.BasketsScalarWhereInput | Prisma.BasketsScalarWhereInput[]
+}
+
+export type BasketsUncheckedUpdateManyWithoutPostNestedInput = {
+  create?: Prisma.XOR<Prisma.BasketsCreateWithoutPostInput, Prisma.BasketsUncheckedCreateWithoutPostInput> | Prisma.BasketsCreateWithoutPostInput[] | Prisma.BasketsUncheckedCreateWithoutPostInput[]
+  connectOrCreate?: Prisma.BasketsCreateOrConnectWithoutPostInput | Prisma.BasketsCreateOrConnectWithoutPostInput[]
+  upsert?: Prisma.BasketsUpsertWithWhereUniqueWithoutPostInput | Prisma.BasketsUpsertWithWhereUniqueWithoutPostInput[]
+  createMany?: Prisma.BasketsCreateManyPostInputEnvelope
+  set?: Prisma.BasketsWhereUniqueInput | Prisma.BasketsWhereUniqueInput[]
+  disconnect?: Prisma.BasketsWhereUniqueInput | Prisma.BasketsWhereUniqueInput[]
+  delete?: Prisma.BasketsWhereUniqueInput | Prisma.BasketsWhereUniqueInput[]
+  connect?: Prisma.BasketsWhereUniqueInput | Prisma.BasketsWhereUniqueInput[]
+  update?: Prisma.BasketsUpdateWithWhereUniqueWithoutPostInput | Prisma.BasketsUpdateWithWhereUniqueWithoutPostInput[]
+  updateMany?: Prisma.BasketsUpdateManyWithWhereWithoutPostInput | Prisma.BasketsUpdateManyWithWhereWithoutPostInput[]
+  deleteMany?: Prisma.BasketsScalarWhereInput | Prisma.BasketsScalarWhereInput[]
 }
 
 export type BasketsCreateWithoutUserInput = {
-  basketPosts?: Prisma.BasketPostsCreateNestedManyWithoutBasketInput
+  post: Prisma.PostsCreateNestedOneWithoutBasketsInput
 }
 
 export type BasketsUncheckedCreateWithoutUserInput = {
   id?: number
-  basketPosts?: Prisma.BasketPostsUncheckedCreateNestedManyWithoutBasketInput
+  postId: number
 }
 
 export type BasketsCreateOrConnectWithoutUserInput = {
@@ -378,126 +434,133 @@ export type BasketsUpdateToOneWithWhereWithoutUserInput = {
 }
 
 export type BasketsUpdateWithoutUserInput = {
-  basketPosts?: Prisma.BasketPostsUpdateManyWithoutBasketNestedInput
+  post?: Prisma.PostsUpdateOneRequiredWithoutBasketsNestedInput
 }
 
 export type BasketsUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  basketPosts?: Prisma.BasketPostsUncheckedUpdateManyWithoutBasketNestedInput
+  postId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type BasketsCreateWithoutBasketPostsInput = {
+export type BasketsCreateWithoutPostInput = {
   user: Prisma.UsersCreateNestedOneWithoutBasketInput
 }
 
-export type BasketsUncheckedCreateWithoutBasketPostsInput = {
+export type BasketsUncheckedCreateWithoutPostInput = {
   id?: number
   userId: number
 }
 
-export type BasketsCreateOrConnectWithoutBasketPostsInput = {
+export type BasketsCreateOrConnectWithoutPostInput = {
   where: Prisma.BasketsWhereUniqueInput
-  create: Prisma.XOR<Prisma.BasketsCreateWithoutBasketPostsInput, Prisma.BasketsUncheckedCreateWithoutBasketPostsInput>
+  create: Prisma.XOR<Prisma.BasketsCreateWithoutPostInput, Prisma.BasketsUncheckedCreateWithoutPostInput>
 }
 
-export type BasketsUpsertWithoutBasketPostsInput = {
-  update: Prisma.XOR<Prisma.BasketsUpdateWithoutBasketPostsInput, Prisma.BasketsUncheckedUpdateWithoutBasketPostsInput>
-  create: Prisma.XOR<Prisma.BasketsCreateWithoutBasketPostsInput, Prisma.BasketsUncheckedCreateWithoutBasketPostsInput>
-  where?: Prisma.BasketsWhereInput
+export type BasketsCreateManyPostInputEnvelope = {
+  data: Prisma.BasketsCreateManyPostInput | Prisma.BasketsCreateManyPostInput[]
+  skipDuplicates?: boolean
 }
 
-export type BasketsUpdateToOneWithWhereWithoutBasketPostsInput = {
-  where?: Prisma.BasketsWhereInput
-  data: Prisma.XOR<Prisma.BasketsUpdateWithoutBasketPostsInput, Prisma.BasketsUncheckedUpdateWithoutBasketPostsInput>
+export type BasketsUpsertWithWhereUniqueWithoutPostInput = {
+  where: Prisma.BasketsWhereUniqueInput
+  update: Prisma.XOR<Prisma.BasketsUpdateWithoutPostInput, Prisma.BasketsUncheckedUpdateWithoutPostInput>
+  create: Prisma.XOR<Prisma.BasketsCreateWithoutPostInput, Prisma.BasketsUncheckedCreateWithoutPostInput>
 }
 
-export type BasketsUpdateWithoutBasketPostsInput = {
+export type BasketsUpdateWithWhereUniqueWithoutPostInput = {
+  where: Prisma.BasketsWhereUniqueInput
+  data: Prisma.XOR<Prisma.BasketsUpdateWithoutPostInput, Prisma.BasketsUncheckedUpdateWithoutPostInput>
+}
+
+export type BasketsUpdateManyWithWhereWithoutPostInput = {
+  where: Prisma.BasketsScalarWhereInput
+  data: Prisma.XOR<Prisma.BasketsUpdateManyMutationInput, Prisma.BasketsUncheckedUpdateManyWithoutPostInput>
+}
+
+export type BasketsScalarWhereInput = {
+  AND?: Prisma.BasketsScalarWhereInput | Prisma.BasketsScalarWhereInput[]
+  OR?: Prisma.BasketsScalarWhereInput[]
+  NOT?: Prisma.BasketsScalarWhereInput | Prisma.BasketsScalarWhereInput[]
+  id?: Prisma.IntFilter<"Baskets"> | number
+  userId?: Prisma.IntFilter<"Baskets"> | number
+  postId?: Prisma.IntFilter<"Baskets"> | number
+}
+
+export type BasketsCreateManyPostInput = {
+  id?: number
+  userId: number
+}
+
+export type BasketsUpdateWithoutPostInput = {
   user?: Prisma.UsersUpdateOneRequiredWithoutBasketNestedInput
 }
 
-export type BasketsUncheckedUpdateWithoutBasketPostsInput = {
+export type BasketsUncheckedUpdateWithoutPostInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type BasketsUncheckedUpdateManyWithoutPostInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
-/**
- * Count Type BasketsCountOutputType
- */
-
-export type BasketsCountOutputType = {
-  basketPosts: number
-}
-
-export type BasketsCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  basketPosts?: boolean | BasketsCountOutputTypeCountBasketPostsArgs
-}
-
-/**
- * BasketsCountOutputType without action
- */
-export type BasketsCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the BasketsCountOutputType
-   */
-  select?: Prisma.BasketsCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * BasketsCountOutputType without action
- */
-export type BasketsCountOutputTypeCountBasketPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.BasketPostsWhereInput
-}
-
 
 export type BasketsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  postId?: boolean
   user?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  basketPosts?: boolean | Prisma.Baskets$basketPostsArgs<ExtArgs>
-  _count?: boolean | Prisma.BasketsCountOutputTypeDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["baskets"]>
 
 export type BasketsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  postId?: boolean
   user?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["baskets"]>
 
 export type BasketsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  postId?: boolean
   user?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["baskets"]>
 
 export type BasketsSelectScalar = {
   id?: boolean
   userId?: boolean
+  postId?: boolean
 }
 
-export type BasketsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId", ExtArgs["result"]["baskets"]>
+export type BasketsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "postId", ExtArgs["result"]["baskets"]>
 export type BasketsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
-  basketPosts?: boolean | Prisma.Baskets$basketPostsArgs<ExtArgs>
-  _count?: boolean | Prisma.BasketsCountOutputTypeDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
 }
 export type BasketsIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
 }
 export type BasketsIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UsersDefaultArgs<ExtArgs>
+  post?: boolean | Prisma.PostsDefaultArgs<ExtArgs>
 }
 
 export type $BasketsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Baskets"
   objects: {
     user: Prisma.$UsersPayload<ExtArgs>
-    basketPosts: Prisma.$BasketPostsPayload<ExtArgs>[]
+    post: Prisma.$PostsPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     userId: number
+    postId: number
   }, ExtArgs["result"]["baskets"]>
   composites: {}
 }
@@ -893,7 +956,7 @@ readonly fields: BasketsFieldRefs;
 export interface Prisma__BasketsClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UsersDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsersDefaultArgs<ExtArgs>>): Prisma.Prisma__UsersClient<runtime.Types.Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  basketPosts<T extends Prisma.Baskets$basketPostsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Baskets$basketPostsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BasketPostsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  post<T extends Prisma.PostsDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PostsDefaultArgs<ExtArgs>>): Prisma.Prisma__PostsClient<runtime.Types.Result.GetResult<Prisma.$PostsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -925,6 +988,7 @@ export interface Prisma__BasketsClient<T, Null = never, ExtArgs extends runtime.
 export interface BasketsFieldRefs {
   readonly id: Prisma.FieldRef<"Baskets", 'Int'>
   readonly userId: Prisma.FieldRef<"Baskets", 'Int'>
+  readonly postId: Prisma.FieldRef<"Baskets", 'Int'>
 }
     
 
@@ -1323,30 +1387,6 @@ export type BasketsDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Baskets to delete.
    */
   limit?: number
-}
-
-/**
- * Baskets.basketPosts
- */
-export type Baskets$basketPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the BasketPosts
-   */
-  select?: Prisma.BasketPostsSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the BasketPosts
-   */
-  omit?: Prisma.BasketPostsOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.BasketPostsInclude<ExtArgs> | null
-  where?: Prisma.BasketPostsWhereInput
-  orderBy?: Prisma.BasketPostsOrderByWithRelationInput | Prisma.BasketPostsOrderByWithRelationInput[]
-  cursor?: Prisma.BasketPostsWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.BasketPostsScalarFieldEnum | Prisma.BasketPostsScalarFieldEnum[]
 }
 
 /**

@@ -400,7 +400,6 @@ export const ModelName = {
   Users: 'Users',
   Tokens: 'Tokens',
   Baskets: 'Baskets',
-  BasketPosts: 'BasketPosts',
   Posts: 'Posts',
   PostImages: 'PostImages',
   Presentations: 'Presentations',
@@ -420,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "users" | "tokens" | "baskets" | "basketPosts" | "posts" | "postImages" | "presentations" | "comments"
+    modelProps: "users" | "tokens" | "baskets" | "posts" | "postImages" | "presentations" | "comments"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -643,80 +642,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.BasketsCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.BasketsCountAggregateOutputType> | number
-        }
-      }
-    }
-    BasketPosts: {
-      payload: Prisma.$BasketPostsPayload<ExtArgs>
-      fields: Prisma.BasketPostsFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.BasketPostsFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BasketPostsPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.BasketPostsFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BasketPostsPayload>
-        }
-        findFirst: {
-          args: Prisma.BasketPostsFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BasketPostsPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.BasketPostsFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BasketPostsPayload>
-        }
-        findMany: {
-          args: Prisma.BasketPostsFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BasketPostsPayload>[]
-        }
-        create: {
-          args: Prisma.BasketPostsCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BasketPostsPayload>
-        }
-        createMany: {
-          args: Prisma.BasketPostsCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.BasketPostsCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BasketPostsPayload>[]
-        }
-        delete: {
-          args: Prisma.BasketPostsDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BasketPostsPayload>
-        }
-        update: {
-          args: Prisma.BasketPostsUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BasketPostsPayload>
-        }
-        deleteMany: {
-          args: Prisma.BasketPostsDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.BasketPostsUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.BasketPostsUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BasketPostsPayload>[]
-        }
-        upsert: {
-          args: Prisma.BasketPostsUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$BasketPostsPayload>
-        }
-        aggregate: {
-          args: Prisma.BasketPostsAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateBasketPosts>
-        }
-        groupBy: {
-          args: Prisma.BasketPostsGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.BasketPostsGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.BasketPostsCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.BasketPostsCountAggregateOutputType> | number
         }
       }
     }
@@ -1086,21 +1011,11 @@ export type TokensScalarFieldEnum = (typeof TokensScalarFieldEnum)[keyof typeof 
 
 export const BasketsScalarFieldEnum = {
   id: 'id',
-  userId: 'userId'
+  userId: 'userId',
+  postId: 'postId'
 } as const
 
 export type BasketsScalarFieldEnum = (typeof BasketsScalarFieldEnum)[keyof typeof BasketsScalarFieldEnum]
-
-
-export const BasketPostsScalarFieldEnum = {
-  id: 'id',
-  postId: 'postId',
-  basketId: 'basketId',
-  updatedAt: 'updatedAt',
-  createdAt: 'createdAt'
-} as const
-
-export type BasketPostsScalarFieldEnum = (typeof BasketPostsScalarFieldEnum)[keyof typeof BasketPostsScalarFieldEnum]
 
 
 export const PostsScalarFieldEnum = {
@@ -1415,7 +1330,6 @@ export type GlobalOmitConfig = {
   users?: Prisma.UsersOmit
   tokens?: Prisma.TokensOmit
   baskets?: Prisma.BasketsOmit
-  basketPosts?: Prisma.BasketPostsOmit
   posts?: Prisma.PostsOmit
   postImages?: Prisma.PostImagesOmit
   presentations?: Prisma.PresentationsOmit
