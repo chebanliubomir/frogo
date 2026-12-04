@@ -20,7 +20,7 @@ export class CommentService {
       where: {
         id: postId,
       },
-    })
+    });
 
     if (!findPost) {
       throw new BadRequestException("Post not found");
@@ -37,12 +37,14 @@ export class CommentService {
     return plainToInstance(CommentEntity, createdComment);
   }
 
-  public async remove(userId: number, commentId: number): Promise<CommentEntity> {
-
+  public async remove(
+    userId: number,
+    commentId: number,
+  ): Promise<CommentEntity> {
     const findComment = await this.prisma.comments.findUnique({
       where: { id: commentId },
     });
-    
+
     if (!findComment) {
       throw new BadRequestException(`Comment with ID ${commentId} not found`);
     }
