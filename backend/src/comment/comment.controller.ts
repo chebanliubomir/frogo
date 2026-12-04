@@ -49,7 +49,10 @@ export class CommentController {
   @Role(Roles.ADMIN)
   @UseGuards(JwtAuthGuard, RoleGuard)
   @Delete("remove/:id")
-  public async remove(@Param("id", new ParseIntPipe()) commentId: number): Promise<void> {
-    return this.commentService.remove(commentId);
+  public async remove(
+    @UserId() userId: number,
+    @Param("id", new ParseIntPipe()) commentId: number
+  ): Promise<CommentEntity> {
+    return this.commentService.remove(userId, commentId);
   }
 }

@@ -40,20 +40,11 @@ model Tokens {
 }
 
 model Baskets {
-  id          Int           @id @default(autoincrement())
-  userId      Int           @unique
-  user        Users         @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  basketPosts BasketPosts[]
-}
-
-model BasketPosts {
-  id        Int       @id @default(autoincrement())
-  postId    Int
-  post      Posts     @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  basketId  Int
-  basket    Baskets   @relation(fields: [basketId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  updatedAt DateTime? @db.Timestamptz(6)
-  createdAt DateTime? @default(now()) @db.Timestamptz(6)
+  id     Int   @id @default(autoincrement())
+  userId Int   @unique
+  user   Users @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  postId Int   @unique
+  post   Posts @relation(fields: [postId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
 model Posts {
@@ -71,7 +62,7 @@ model Posts {
   postImages   PostImages[]
   presentation Presentations?
   comments     Comments[]
-  basketPosts  BasketPosts[]
+  baskets      Baskets[]
 }
 
 model PostImages {
